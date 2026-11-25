@@ -1,0 +1,1396 @@
+// Figma: Branding Portfolio · Desktop 1440 (좌우 80 · 콘텐츠 1280)
+$ink: #111;
+$night: #0e0e10;
+$panel: #17171a;
+$cream: #f2f0ec;
+$muted: #6b6b72;
+$gray: #9a9aa2;
+$line: #d6d3cd;
+$line-dark: #2a2a2f;
+$violet: #9c89e8;
+$inter: 'Inter', 'Noto Sans KR', system-ui, sans-serif;
+$kr: 'Noto Sans KR', system-ui, sans-serif;
+$serif: 'Cormorant Garamond', 'Noto Serif KR', serif;
+
+// 큰 제목 크기: 1440 기준 px를 화면 폭에 맞춰 줄인다
+@function fluid($px, $min) {
+  @return clamp(#{$min}px, #{calc($px / 1440 * 100)}vw, #{$px}px);
+}
+
+.page {
+  background: $cream;
+  color: $ink;
+  font-family: $kr;
+  overflow-x: clip;
+
+  em {
+    font-style: normal;
+  }
+}
+
+.inner {
+  position: relative;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 80px;
+
+  @include tablet {
+    padding-inline: 40px;
+  }
+  @include mobile {
+    padding-inline: 20px;
+  }
+}
+
+.num {
+  font-family: $inter;
+  font-size: 13px;
+  font-weight: 500;
+  color: $violet;
+}
+
+// clip 등장 효과용 줄 단위 래퍼
+.line {
+  display: block;
+}
+
+// ── Header ──────────────────────────────────────────────
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px max(80px, calc((100% - 1280px) / 2));
+  color: #fff;
+  transition:
+    padding 0.4s $ease-out,
+    background 0.4s ease;
+
+  @include tablet {
+    padding-inline: 40px;
+  }
+  @include mobile {
+    padding: 20px;
+  }
+}
+
+.headerScrolled {
+  padding-block: 18px;
+  background: rgba($night, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.logo {
+  font-family: $inter;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  gap: 36px;
+  font-family: $inter;
+  font-size: 14px;
+  font-weight: 500;
+  color: $gray;
+
+  a {
+    position: relative;
+    transition: color 0.3s ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 -4px;
+      height: 1px;
+      background: $violet;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s $ease-out;
+    }
+
+    &:hover {
+      color: #fff;
+
+      &::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+    }
+  }
+
+  @include mobile {
+    display: none;
+  }
+}
+
+// ── Hero ────────────────────────────────────────────────
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 209px 0 96px;
+  background: $night;
+  color: #fff;
+
+  @include mobile {
+    padding: 140px 0 72px;
+  }
+}
+
+// 천천히 떠다니는 보라색 빛
+.heroGlow {
+  position: absolute;
+  top: 10%;
+  right: -10%;
+  width: 760px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba($violet, 0.28), rgba($violet, 0) 65%);
+  filter: blur(20px);
+  animation: drift 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes drift {
+  to {
+    transform: translate(-18%, 22%) scale(1.15);
+  }
+}
+
+.role {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  font-family: $inter;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: $violet;
+
+  i {
+    width: 48px;
+    height: 1px;
+    background: $violet;
+  }
+}
+
+.heroTitle {
+  font-family: $inter;
+  font-size: fluid(148, 52);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+
+  em {
+    margin-right: 0.12em;
+    font-family: $serif;
+    font-size: 1.19em;
+    font-style: italic;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+  }
+}
+
+.accent {
+  color: $violet;
+}
+
+.heroFoot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  padding-top: 96px;
+
+  @include tablet {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 64px;
+  }
+}
+
+.heroDesc {
+  font-size: 17px;
+  line-height: 1.75;
+  color: $gray;
+
+  @include mobile {
+    font-size: 15px;
+  }
+}
+
+.stats {
+  display: flex;
+  align-items: flex-end;
+  gap: 56px;
+  font-family: $inter;
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  strong {
+    font-size: 56px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // strong 안의 숫자 span은 제외
+  div > span {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: $gray;
+  }
+
+  @include mobile {
+    gap: 28px;
+
+    strong {
+      font-size: 36px;
+    }
+  }
+}
+
+.stats .statText {
+  font-size: 40px;
+
+  @include mobile {
+    font-size: 26px;
+  }
+}
+
+// ── Case Index ──────────────────────────────────────────
+.caseIndex {
+  border-top: 1px solid $line-dark;
+  background: $night;
+}
+
+.caseIndexRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 28px;
+
+  @include tablet {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+.caseLink {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  white-space: nowrap;
+
+  strong {
+    font-family: $inter;
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    transition: color 0.3s ease;
+  }
+
+  em {
+    font-family: $serif;
+    font-size: 18px;
+    font-style: italic;
+    color: $gray;
+    transition: transform 0.4s $ease-out;
+  }
+
+  &:hover {
+    strong {
+      color: $violet;
+    }
+
+    em {
+      transform: translateX(6px);
+    }
+  }
+}
+
+// ── 공통 섹션 머리 ──────────────────────────────────────
+.secHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+
+  @include tablet {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+}
+
+.label {
+  margin-bottom: 20px;
+  font-family: $inter;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: $muted;
+}
+
+.secTitle {
+  font-family: $inter;
+  font-size: fluid(88, 44);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+
+  em {
+    font-family: $serif;
+    font-size: 1.14em;
+    font-style: italic;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+  }
+}
+
+.secDesc {
+  font-size: 16px;
+  line-height: 1.8;
+  color: $muted;
+  white-space: nowrap;
+
+  @include tablet {
+    white-space: normal;
+  }
+}
+
+// ── Approach / Capabilities 단계 목록 ──────────────────
+.approach {
+  padding: 140px 0;
+
+  @include tablet {
+    padding: 96px 0;
+  }
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 72px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 28px 32px 0;
+    border-top: 1px solid $line;
+    border-left: 1px solid $line;
+    transition: background 0.4s ease;
+
+    &:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+
+  h3 {
+    font-family: $inter;
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    transition: color 0.3s ease;
+  }
+
+  li:hover h3 {
+    color: $violet;
+  }
+
+  strong {
+    font-size: 15px;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: $muted;
+  }
+
+  @include tablet {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 40px;
+
+    li:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+  @include mobile {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+
+    li {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+}
+
+// ── Scope ───────────────────────────────────────────────
+.scope {
+  padding-bottom: 140px;
+
+  .secTitle {
+    font-size: fluid(64, 36);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+
+  .label {
+    margin-bottom: 16px;
+  }
+
+  @include tablet {
+    padding-bottom: 96px;
+  }
+}
+
+.scopeGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+
+  @include tablet {
+    grid-template-columns: 1fr 1fr;
+  }
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.scopeCard {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px;
+  border-radius: 4px;
+  background: #fff;
+  color: $muted;
+  transition:
+    transform 0.5s $ease-out,
+    box-shadow 0.5s $ease-out;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+  }
+
+  p {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  > em {
+    padding-top: 20px;
+    border-top: 1px solid $line;
+    font-family: $serif;
+    font-size: 18px;
+    font-style: italic;
+    color: $ink;
+  }
+}
+
+.scopeHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+
+  h3 {
+    font-family: $inter;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: $ink;
+  }
+
+  span {
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+}
+
+.scopeCardDark {
+  background: $ink;
+  color: $gray;
+
+  .scopeHead h3 {
+    color: #fff;
+  }
+
+  > em {
+    border-color: $line-dark;
+    color: $violet;
+  }
+}
+
+// ── Case 공통 ───────────────────────────────────────────
+.case {
+  --c-text: #fff;
+  --c-sub: #{$gray};
+  --c-line: #{$line-dark};
+  --c-cap: #{$gray};
+  padding: 120px 0;
+  color: var(--c-text);
+
+  @include tablet {
+    padding: 96px 0;
+  }
+  @include mobile {
+    padding: 72px 0;
+  }
+
+  > .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+
+    @include mobile {
+      gap: 36px;
+    }
+  }
+}
+
+.purple {
+  --c-sub: #b898d8;
+  --c-line: #8a5ec4;
+  --c-tag: #a986d9;
+  --c-cap: #b898d8;
+  background: #6e3aae;
+}
+
+.dark {
+  background: $night;
+}
+
+.light {
+  --c-text: #{$ink};
+  --c-sub: #{$muted};
+  --c-line: #{$line};
+  background: $cream;
+}
+
+.caseHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+
+  @include tablet {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+
+  span {
+    padding: 6px 12px;
+    border: 1px solid var(--c-tag, var(--c-line));
+    border-radius: 999px;
+    font-family: $inter;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .tagMain {
+    border-color: var(--c-text);
+  }
+}
+
+.caseTitle {
+  font-family: $inter;
+  font-size: fluid(104, 46);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+}
+
+.caseSub {
+  margin-top: 20px;
+  font-family: $serif;
+  font-size: fluid(30, 20);
+  font-style: italic;
+  color: var(--c-sub);
+}
+
+.meta {
+  flex-shrink: 0;
+  width: 400px;
+  margin: 0;
+
+  > div {
+    display: flex;
+    gap: 16px;
+    padding: 12px 0;
+    border-top: 1px solid var(--c-line);
+  }
+
+  dt {
+    flex-shrink: 0;
+    width: 80px;
+    font-family: $inter;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--c-sub);
+  }
+
+  dd {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  @include tablet {
+    width: 100%;
+  }
+}
+
+// 이미지 + 캡션. 호버 시 이미지 확대
+.shot {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  min-width: 0;
+
+  figcaption {
+    font-family: $inter;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--c-cap);
+  }
+}
+
+.shotImg {
+  overflow: hidden;
+  height: 420px;
+  border-radius: 4px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.9s $ease-out;
+  }
+
+  &:hover img {
+    transform: scale(1.04);
+  }
+
+  @include mobile {
+    height: 320px;
+  }
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: 760fr 504fr;
+  gap: 16px;
+
+  .featureImg .shotImg {
+    height: 620px;
+  }
+
+  @include tablet {
+    grid-template-columns: 1fr;
+
+    .featureImg .shotImg {
+      height: auto;
+      aspect-ratio: 760 / 620;
+    }
+  }
+}
+
+.story {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  border-radius: 4px;
+  background: #3e1f6a;
+
+  h3 {
+    font-family: $inter;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #b898d8;
+  }
+
+  p {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+}
+
+.system {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 16px;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.paletteBox {
+  padding: 10px;
+  border-radius: 4px;
+  background: #fff;
+}
+
+// 컬러 칩: 호버한 칩이 넓어진다
+.palette {
+  display: flex;
+  height: 200px;
+  font-family: $inter;
+
+  div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 4px;
+    min-width: 0;
+    padding: 20px;
+    transition: flex-grow 0.6s $ease-out;
+
+    &:hover {
+      flex-grow: 1.8;
+    }
+  }
+
+  strong {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  span {
+    font-size: 13px;
+  }
+
+  @include mobile {
+    height: 160px;
+
+    div {
+      padding: 12px;
+    }
+
+    strong {
+      font-size: 12px;
+      white-space: normal;
+    }
+
+    span {
+      font-size: 11px;
+    }
+  }
+}
+
+.type {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 24px 28px;
+  border-radius: 4px;
+  background: #fff;
+
+  span {
+    font-family: $inter;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: $muted;
+  }
+
+  strong {
+    font-family: $inter;
+    font-size: 72px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #6e3aae;
+  }
+
+  p {
+    font-size: 13px;
+    line-height: 1.65;
+    color: $muted;
+  }
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+
+  @include tablet {
+    grid-template-columns: 1fr 1fr;
+
+    > :first-child {
+      grid-column: 1 / -1;
+    }
+  }
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.galleryWide {
+  grid-template-columns: 700fr 274fr 274fr;
+
+  @include tablet {
+    grid-template-columns: 1fr 1fr;
+  }
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ── Case 02 MODENY ──────────────────────────────────────
+.featureModeny {
+  grid-template-columns: 600fr 664fr;
+
+  .featureImg .shotImg {
+    height: 764px;
+  }
+
+  @include tablet {
+    grid-template-columns: 1fr;
+
+    .featureImg .shotImg {
+      height: auto;
+      aspect-ratio: 600 / 764;
+    }
+  }
+}
+
+.concept {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 40px;
+  border-radius: 4px;
+  background: #e8e6da;
+  color: $ink;
+
+  h3 {
+    font-family: $inter;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: $muted;
+  }
+
+  blockquote {
+    margin: 16px 0;
+    font-family: $serif;
+    font-size: fluid(72, 44);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1;
+  }
+
+  p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: $muted;
+  }
+
+  @include mobile {
+    padding: 28px 24px;
+  }
+}
+
+.paletteChips {
+  gap: 12px;
+  height: 120px;
+
+  div {
+    padding: 16px;
+    border: 1px solid #c9c6b8;
+    border-radius: 4px;
+  }
+
+  span {
+    font-size: 12px;
+  }
+}
+
+// ── Case 03 Decks ───────────────────────────────────────
+.featured {
+  display: grid;
+  grid-template-columns: 760fr 480fr;
+  align-items: center;
+  gap: 40px;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.deckMain,
+.deckThumb {
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+  transition:
+    transform 0.6s $ease-out,
+    box-shadow 0.6s $ease-out;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.16);
+  }
+}
+
+.deckMain {
+  aspect-ratio: 760 / 428;
+}
+
+.featuredText {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  span {
+    font-family: $inter;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: $muted;
+  }
+
+  h3 {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: $muted;
+  }
+}
+
+.deckList {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  p {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  strong {
+    font-family: $inter;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  span {
+    font-size: 12px;
+    color: $muted;
+  }
+
+  @include tablet {
+    grid-template-columns: 1fr 1fr;
+  }
+  @include mobile {
+    gap: 24px 12px;
+
+    p {
+      flex-direction: column;
+      gap: 2px;
+    }
+  }
+}
+
+.deckThumb {
+  border-radius: 4px;
+  aspect-ratio: 304 / 160;
+}
+
+// ── Case 04 Team Mark ───────────────────────────────────
+.marks {
+  display: grid;
+  grid-template-columns: 592fr 328fr 328fr;
+  gap: 16px;
+
+  @include tablet {
+    grid-template-columns: 1fr 1fr;
+  }
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.markCard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 440px;
+  overflow: hidden;
+  border-radius: 4px;
+
+  img {
+    max-width: 70%;
+    height: auto;
+    transition: transform 0.8s $ease-out;
+  }
+
+  &:hover img {
+    transform: scale(1.06) rotate(-2deg);
+  }
+
+  span {
+    position: absolute;
+    left: 24px;
+    bottom: 20px;
+    font-family: $inter;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: $gray;
+  }
+
+  @include mobile {
+    height: 300px;
+  }
+}
+
+// 구성 그리드: 가로 6칸 · 세로 4칸
+.markGrid {
+  background-color: $panel;
+  background-image:
+    linear-gradient(90deg, rgba($violet, 0.18) 1px, transparent 1px),
+    linear-gradient(rgba($violet, 0.18) 1px, transparent 1px);
+  background-size:
+    calc(100% / 6) 100%,
+    100% 25%;
+  background-position:
+    calc(100% / 6) 0,
+    0 25%;
+
+  @include tablet {
+    grid-column: 1 / -1;
+  }
+}
+
+.markLight {
+  background: #fff;
+
+  span {
+    color: $muted;
+  }
+}
+
+.markAccent {
+  background: $violet;
+}
+
+.markInfo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.markIdea,
+.avatars {
+  padding: 32px;
+  border-radius: 4px;
+  background: $panel;
+}
+
+.markIdea {
+  h3 {
+    margin-bottom: 14px;
+    font-family: $inter;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: $violet;
+  }
+
+  p {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+}
+
+.avatars {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+
+  > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    transition: transform 0.5s $ease-out;
+
+    &:hover {
+      transform: translateY(-4px);
+    }
+  }
+
+  p {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  strong {
+    font-family: $inter;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  p span {
+    font-size: 13px;
+    color: $gray;
+  }
+}
+
+.av96 {
+  width: 96px;
+  height: 96px;
+  background: $violet;
+}
+
+.av64 {
+  width: 64px;
+  height: 64px;
+  background: #fff;
+}
+
+.av40 {
+  width: 40px;
+  height: 40px;
+  border: 1px solid $line-dark;
+  background: $ink;
+}
+
+// ── Capabilities ────────────────────────────────────────
+.capabilities {
+  padding: 140px 0 120px;
+
+  .label {
+    margin-bottom: 16px;
+  }
+
+  @include tablet {
+    padding: 96px 0;
+  }
+}
+
+.capSteps {
+  margin-top: 64px;
+
+  li {
+    gap: 16px;
+    padding: 24px 24px 0;
+  }
+
+  h3 {
+    font-size: 26px;
+  }
+
+  p {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.9;
+  }
+}
+
+.brands {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid $ink;
+}
+
+// ── Contact ─────────────────────────────────────────────
+.contact {
+  padding: 140px 0 48px;
+  background: $night;
+  color: #fff;
+
+  @include mobile {
+    padding-top: 96px;
+  }
+}
+
+.contactMain {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+
+  @include tablet {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.contactTitle {
+  font-family: $inter;
+  font-size: fluid(120, 48);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+
+  em {
+    font-family: $serif;
+    font-size: 1.15em;
+    font-style: italic;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: $violet;
+  }
+}
+
+.contactCta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+
+  > em {
+    font-family: $serif;
+    font-size: 20px;
+    font-style: italic;
+    color: $gray;
+  }
+
+  @include tablet {
+    align-items: flex-start;
+  }
+}
+
+.email {
+  font-family: $inter;
+  font-size: 24px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: $violet;
+  }
+
+  @include mobile {
+    font-size: 20px;
+  }
+}
+
+.cta {
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: $violet;
+  color: $ink;
+  font-family: $kr;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.4s $ease-out,
+    background 0.3s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    background: #b3a4f0;
+  }
+}
+
+.footBar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 120px;
+  padding-top: 24px;
+  border-top: 1px solid $line-dark;
+  font-family: $inter;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: $gray;
+
+  @include mobile {
+    flex-direction: column;
+    margin-top: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroGlow {
+    animation: none;
+  }
+}

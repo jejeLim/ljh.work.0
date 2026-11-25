@@ -10,6 +10,7 @@ import { Reveal } from '@/components/ui/Reveal/Reveal'
 import { Lightbox, type LightboxImage } from '@/components/ui/Lightbox/Lightbox'
 import { ScrollTop } from '@/components/ui/ScrollTop/ScrollTop'
 import { KakaoContact } from '@/components/ui/KakaoContact/KakaoContact'
+import { BrandGrid } from '@/components/sections/Brands/Brands'
 import heroPhoto from '@/assets/portfolio/hero.jpg'
 import dot from '@/assets/portfolio/dot.svg'
 import dotActive from '@/assets/portfolio/dot-active.svg'
@@ -19,6 +20,7 @@ import skillUiux from '@/assets/portfolio/skill-uiux.svg'
 import skillBranding from '@/assets/portfolio/skill-branding.svg'
 import skillWeb from '@/assets/portfolio/skill-web.svg'
 import s from './Portfolio.module.scss'
+
 
 // 메인 index: 새 포트폴리오 디자인(Figma Renewal v4)에 포트폴리오 데이터를 채운 페이지
 
@@ -620,6 +622,16 @@ function About() {
   )
 }
 
+function Brands() {
+  return (
+    <section id="brands" className={s.brands}>
+      <div className={s.inner}>
+        <BrandGrid />
+      </div>
+    </section>
+  )
+}
+
 function Contact() {
   return (
     <footer id="contact" className={s.contact}>
@@ -669,6 +681,7 @@ function PortfolioPage() {
         <Works onOpen={(images, index) => setView({ images, index })} />
         <Websites />
         <About />
+        <Brands />
       </main>
       <Contact />
       <ScrollTop />

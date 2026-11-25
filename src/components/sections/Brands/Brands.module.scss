@@ -1,0 +1,81 @@
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  font-family: 'Noto Sans KR', system-ui, sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #111;
+
+  span {
+    font-family: 'Cormorant Garamond', 'Noto Serif KR', serif;
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 400;
+    color: #6b6b72;
+  }
+
+  @include mobile {
+    font-size: 24px;
+
+    span {
+      font-size: 18px;
+    }
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+
+  @include tablet {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  @include mobile {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 104px;
+  border-radius: 4px;
+  background: $white;
+  overflow: hidden;
+
+  img {
+    display: block;
+    max-width: 100%;
+    object-fit: contain;
+  }
+}
+
+.tileDark {
+  background: #0a0a0a;
+}
+
+.multiply {
+  mix-blend-mode: multiply;
+  object-fit: cover !important;
+  object-position: bottom;
+}
+
+.crop {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  overflow: hidden;
+
+  img {
+    position: absolute;
+    max-width: none;
+  }
+}

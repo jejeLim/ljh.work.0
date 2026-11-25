@@ -1961,6 +1961,29 @@ $card-h-m: 260px;
   }
 }
 
+// ── Brands ──────────────────────────────────────────────
+// Figma Brands: About 아래 구분선 + 48 여백, 190×104 타일 6열 · 간격 12
+.brands {
+  position: relative;
+  background: $p-light;
+  padding-bottom: 120px;
+
+  @include tablet {
+    padding-bottom: 96px;
+  }
+  @include mobile {
+    padding-bottom: 72px;
+  }
+
+  .inner::before {
+    content: '';
+    display: block;
+    height: 1px;
+    margin-bottom: 48px;
+    background: $p-line;
+  }
+}
+
 // ── Contact ─────────────────────────────────────────────
 .contact {
   position: relative;
