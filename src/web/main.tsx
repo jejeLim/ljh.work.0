@@ -11,16 +11,13 @@ import s from '@/showcase/Showcase.module.scss'
 const web = PROJECTS.find((p) => p.id === 'web')!
 const shots: LightboxImage[] = [web.image, ...web.thumbs].map((src, i) => ({ src, alt: `${web.label} ${i + 1}`, caption: web.label }))
 // 모바일 앱 UI: 앱 작업 중 화면 묶음이 있는 것
-const app = PROJECTS.find((p) => p.id === 'app')!.items.find((it) => it.pages)!
-const [appSub, appDesc] = (app.sub ?? '').split(' — ')
+const appItem = PROJECTS.find((p) => p.id === 'app')!.items.find((it) => it.pages)!
 // 화면 이름: src/assets/works/app-procure/01~08.jpg 순서와 같다
-const APP_SCREENS = ['메인 (로그인 전)', '빠른 조달검색', '조달계획 목록', '검색 필터', '기간 선택 바텀시트', '조회결과 상세', '품목명세서', '마이페이지']
-// pages[0]은 여러 화면을 모은 목업, 나머지가 화면별 상세
-const [appCover, ...appScreens] = app.pages!
-const appShots: LightboxImage[] = appScreens.map((src, i) => ({ src, alt: `${app.title} ${i + 1}`, caption: `${app.title} · ${APP_SCREENS[i] ?? ''}` }))
+const app: ProjectItem = { ...appItem, screens: ['메인 (로그인 전)', '빠른 조달검색', '조달계획 목록', '검색 필터', '기간 선택 바텀시트', '조회결과 상세', '품목명세서', '마이페이지'] }
 
-// 화면 묶음이 있는 웹 작업 (브라우저 창 뷰어로 보여준다)
-const webDecks = web.items.filter((it) => it.pages)
+// 화면 묶음이 있는 웹 작업: PC는 브라우저 창, 모바일(screens)은 휴대폰 목업 뷰어로 보여준다
+const webDecks = web.items.filter((it) => it.pages && !it.screens)
+const phoneDecks = [...web.items.filter((it) => it.screens), app]
 
 /** 브라우저 창 안에서 긴 페이지를 스크롤해 보고, 아래 썸네일로 화면을 바꾼다 */
 function WebDeck({ deck, n, onZoom }: { deck: ProjectItem; n: number; onZoom: (images: LightboxImage[], index: number) => void }) {
@@ -93,9 +90,9 @@ function WebDeck({ deck, n, onZoom }: { deck: ProjectItem; n: number; onZoom: (i
 }
 
 /** 휴대폰 목업 안에서 긴 화면을 스크롤해 보고, 오른쪽 목록으로 화면을 바꾼다 */
-function AppMockup({ onZoom }: { onZoom: (index: number) => void }) {
+function PhoneMockup({ shots, names, onZoom }: { shots: LightboxImage[]; names: string[]; onZoom: (index: number) => void }) {
   const [cur, setCur] = useState(0)
-  const total = appShots.length
+  const total = shots.length
   const go = (dir: 1 | -1) => setCur((i) => (i + dir + total) % total)
 
   return (
@@ -103,15 +100,15 @@ function AppMockup({ onZoom }: { onZoom: (index: number) => void }) {
       <div className={s.device}>
         <span className={s.notch} aria-hidden="true" />
         {/* key: 화면을 바꾸면 스크롤을 맨 위로 */}
-        <div key={cur} className={s.screen} tabIndex={0} aria-label={`${APP_SCREENS[cur]} 화면 (스크롤해서 보기)`}>
-          <img src={appShots[cur].src} alt={appShots[cur].alt} />
+        <div key={cur} className={s.screen} tabIndex={0} aria-label={`${names[cur]} 화면 (스크롤해서 보기)`}>
+          <img src={shots[cur].src} alt={shots[cur].alt} />
         </div>
       </div>
 
       <div className={s.screenNav}>
         <p className={s.screenHint}>휴대폰 화면 안에서 스크롤하면 전체 화면을 볼 수 있어요.</p>
         <ol className={s.screenList}>
-          {APP_SCREENS.slice(0, total).map((name, i) => (
+          {names.slice(0, total).map((name, i) => (
             <li key={name}>
               <button type="button" className={[s.screenItem, i === cur && s.screenItemActive].filter(Boolean).join(' ')} onClick={() => setCur(i)} aria-current={i === cur}>
                 <span className={s.coverNum}>{num(i)}</span>
@@ -138,6 +135,33 @@ function AppMockup({ onZoom }: { onZoom: (index: number) => void }) {
     </div>
   )
 }
+/** 목업 이미지(pages[0]) + 휴대폰 화면 뷰어 */
+function PhoneDeck({ deck, n, onZoom }: { deck: ProjectItem; n: number; onZoom: (images: LightboxImage[], index: number) => void }) {
+  const [sub, desc] = (deck.sub ?? '').split(' — ')
+  // pages[0]은 여러 화면을 모은 목업, 나머지가 화면별 상세
+  const [cover, ...screens] = deck.pages!
+  const names = deck.screens!
+  const shots: LightboxImage[] = screens.map((src, i) => ({ src, alt: `${deck.title} ${i + 1}`, caption: `${deck.title} · ${names[i] ?? ''}` }))
+
+  return (
+    <section className={s.deck}>
+      <div className={s.deckHead}>
+        <span className={s.num}>{num(n)}</span>
+        <div>
+          <h2 className={s.deckTitle}>{deck.title}</h2>
+          {sub && <p className={s.meta}>{sub}</p>}
+          {desc && <p className={s.desc}>{desc}</p>}
+        </div>
+      </div>
+      <button type="button" className={[s.stageImg, s.appCover].join(' ')} onClick={() => onZoom([{ src: cover, alt: `${deck.title} 목업`, caption: deck.title }], 0)} aria-label={`${deck.title} 목업 크게 보기`}>
+        <img src={cover} alt={`${deck.title} 목업`} loading="lazy" />
+        <span className={s.zoomHint}>⤢</span>
+      </button>
+      <PhoneMockup shots={shots} names={names} onZoom={(i) => onZoom(shots, i)} />
+    </section>
+  )
+}
+
 // 이 페이지는 /web/ 아래에 있으므로 루트 기준 상대 경로를 한 단계 올린다
 const sites = WEBSITES.map((w) => ({ ...w, href: `.${w.href}`, caseHref: `.${w.caseHref}` }))
 
@@ -215,22 +239,10 @@ function WebPage() {
         <WebDeck key={d.title} deck={d} n={i + 1} onZoom={(images, index) => setView({ images, index })} />
       ))}
 
-      {/* 모바일 앱 UI */}
-      <section className={s.deck}>
-        <div className={s.deckHead}>
-          <span className={s.num}>{num(webDecks.length + 1)}</span>
-          <div>
-            <h2 className={s.deckTitle}>{app.title}</h2>
-            <p className={s.meta}>{appSub}</p>
-            <p className={s.desc}>{appDesc}</p>
-          </div>
-        </div>
-        <button type="button" className={[s.stageImg, s.appCover].join(' ')} onClick={() => setView({ images: [{ src: appCover, alt: `${app.title} 목업`, caption: app.title }], index: 0 })} aria-label={`${app.title} 목업 크게 보기`}>
-          <img src={appCover} alt={`${app.title} 목업`} loading="lazy" />
-          <span className={s.zoomHint}>⤢</span>
-        </button>
-        <AppMockup onZoom={(i) => setView({ images: appShots, index: i })} />
-      </section>
+      {/* 모바일 웹앱 · 앱 UI */}
+      {phoneDecks.map((d, i) => (
+        <PhoneDeck key={d.title} deck={d} n={webDecks.length + i + 1} onZoom={(images, index) => setView({ images, index })} />
+      ))}
 
       <Lightbox
         images={view?.images ?? []}

@@ -7,6 +7,7 @@ import web02 from '@/assets/works/web-02.jpg'
 import app01 from '@/assets/works/app-01.jpg'
 import app02 from '@/assets/works/app-02.jpg'
 import appProcureMockup from '@/assets/works/app-procure-mockup.jpg'
+import webProcureMockup from '@/assets/works/web-procure-mockup.jpg'
 import brand01 from '@/assets/works/brand-01.jpg'
 import brand02 from '@/assets/works/brand-02.jpg'
 import sns01 from '@/assets/works/sns-01.jpg'
@@ -28,6 +29,8 @@ const webOm7Pages = toPages(import.meta.glob<string>('../assets/works/web-om7/*.
 const webSniPages = toPages(import.meta.glob<string>('../assets/works/web-sni/*.jpg', { eager: true, import: 'default' }))
 const webSkbPages = toPages(import.meta.glob<string>('../assets/works/web-skb/*.jpg', { eager: true, import: 'default' }))
 // 공공 조달 앱: 보안상 실제 데이터(기관·공고명·금액·번호)는 흐리게 처리한 화면
+// 공공 조달 모바일 웹앱: 기관명·주소·공고명·사용자명은 흐리게 처리
+const webProcurePages = toPages(import.meta.glob<string>('../assets/works/web-procure/*.jpg', { eager: true, import: 'default' }))
 const appProcurePages = toPages(import.meta.glob<string>('../assets/works/app-procure/*.jpg', { eager: true, import: 'default' }))
 import print01 from '@/assets/works/print-01.jpg'
 import print02 from '@/assets/works/print-02.jpg'
@@ -230,6 +233,8 @@ export interface ProjectItem {
   group?: string
   /** PPT처럼 페이지 묶음이 있는 작업. 첫 장이 표지 */
   pages?: string[]
+  /** 모바일 화면 묶음: pages[0]은 목업, pages[1~]의 화면 이름. 있으면 휴대폰 목업 뷰어로 보여준다 */
+  screens?: string[]
   /** 실제 운영 중인 사이트 */
   href?: string
 }
@@ -286,6 +291,12 @@ export const PROJECTS: ProjectInfo[] = [
         title: 'LG U+ Sales All 상담 페이지',
         sub: '반응형 퍼블리싱 — 판매점 상담 홈 화면. 모바일 · 홈 · 가이드 카드형 메뉴와 공지 배너를 반응형 레이아웃으로 구현했습니다.',
         pages: webLguPages,
+      },
+      {
+        title: '공공 조달 모바일 웹앱 퍼블리싱',
+        sub: '모바일 웹앱 퍼블리싱 · 360 — 앱 접근권한 안내, 로그인 방식 선택, 메인, 전체메뉴, 통합검색 결과, 설정까지 업무공통 화면을 컴포넌트 기반으로 퍼블리싱했습니다. (보안상 실제 데이터는 흐리게 처리)',
+        pages: [webProcureMockup, ...webProcurePages],
+        screens: ['앱 접근권한 안내', '로그인 방식 선택', '메인 (로그인 후)', '전체메뉴', '통합검색 결과', '설정'],
       },
     ],
     image: web01,
