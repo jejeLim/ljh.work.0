@@ -28,6 +28,7 @@ const webLguPages = toPages(import.meta.glob<string>('../assets/works/web-lgu/*.
 const webOm7Pages = toPages(import.meta.glob<string>('../assets/works/web-om7/*.jpg', { eager: true, import: 'default' }))
 const webSniPages = toPages(import.meta.glob<string>('../assets/works/web-sni/*.jpg', { eager: true, import: 'default' }))
 const webSkbPages = toPages(import.meta.glob<string>('../assets/works/web-skb/*.jpg', { eager: true, import: 'default' }))
+const webExPages = toPages(import.meta.glob<string>('../assets/works/web-ex/*.jpg', { eager: true, import: 'default' }))
 // 공공 조달 앱: 보안상 실제 데이터(기관·공고명·금액·번호)는 흐리게 처리한 화면
 // 공공 조달 모바일 웹앱: 기관명·주소·공고명·사용자명은 흐리게 처리
 const webProcurePages = toPages(import.meta.glob<string>('../assets/works/web-procure/*.jpg', { eager: true, import: 'default' }))
@@ -252,6 +253,8 @@ export interface ProjectInfo {
   /** 대표 이미지에서 보여줄 위치 (object-position). 기본은 가운데 */
   imagePosition?: string
   thumbs: string[]
+  /** [image, ...thumbs] 순서의 이미지 제목 (작업 목록 카드에 표시) */
+  imageTitles?: string[]
   /** 메이슨리 카드 높이 (데스크톱) */
   cardHeight: number
 }
@@ -293,6 +296,11 @@ export const PROJECTS: ProjectInfo[] = [
         pages: webLguPages,
       },
       {
+        title: '한국도로공사 중소기업기술마켓 반응형 웹 퍼블리싱',
+        sub: '반응형 웹 퍼블리싱 · PC 1920 / Tablet 800 / MO 375 — 메인, 기술마켓 소개, 인증 기술(제품) 목록·상세, 기관 공모, 기업 지원까지 공공 기술거래 플랫폼 화면을 세 가지 해상도에 맞춰 반응형으로 퍼블리싱했습니다.',
+        pages: webExPages,
+      },
+      {
         title: '공공 조달 모바일 웹앱 퍼블리싱',
         sub: '모바일 웹앱 퍼블리싱 · 360 — 앱 접근권한 안내, 로그인 방식 선택, 메인, 전체메뉴, 통합검색 결과, 설정까지 업무공통 화면을 컴포넌트 기반으로 퍼블리싱했습니다. (보안상 실제 데이터는 흐리게 처리)',
         pages: [webProcureMockup, ...webProcurePages],
@@ -301,6 +309,7 @@ export const PROJECTS: ProjectInfo[] = [
     ],
     image: web01,
     thumbs: [web02],
+    imageTitles: ['바니마니 · 엠랩(Mlab) 반응형 웹앱 홈페이지', '케이사인 · 외교부 행정전자서명인증센터 · 반응형 웹앱 홈페이지'],
     cardHeight: 520,
   },
   {

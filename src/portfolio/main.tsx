@@ -379,15 +379,17 @@ function WorkDetail({ p, onOpen }: { p: ProjectInfo; onOpen: (images: LightboxIm
                 <span className={s.detailImg}>
                   <img src={img.src} alt="" loading="lazy" style={i === 0 ? ({ objectPosition: p.imagePosition } as CSSProperties) : undefined} />
                 </span>
+                {p.imageTitles?.[i] && <strong>{p.imageTitles[i]}</strong>}
               </button>
             </li>
           ))}
         </ul>
       )}
 
+      {/* 목록이 있는 분야는 카드로 보여준 작업까지 모두 번호 목록에 넣는다 */}
       {plain.length > 0 && (
         <ol className={s.detailList}>
-          {plain.map((it, i) => (
+          {p.items.map((it, i) => (
             <li key={it.title}>
               <span>{pad(i + 1)}</span>
               {it.title}
