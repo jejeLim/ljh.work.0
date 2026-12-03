@@ -28,6 +28,7 @@ const webLguPages = toPages(import.meta.glob<string>('../assets/works/web-lgu/*.
 const webOm7Pages = toPages(import.meta.glob<string>('../assets/works/web-om7/*.jpg', { eager: true, import: 'default' }))
 const webSniPages = toPages(import.meta.glob<string>('../assets/works/web-sni/*.jpg', { eager: true, import: 'default' }))
 const webSkbPages = toPages(import.meta.glob<string>('../assets/works/web-skb/*.jpg', { eager: true, import: 'default' }))
+const webInsoftPages = toPages(import.meta.glob<string>('../assets/works/web-insoft/*.jpg', { eager: true, import: 'default' }))
 const webExPages = toPages(import.meta.glob<string>('../assets/works/web-ex/*.jpg', { eager: true, import: 'default' }))
 // 공공 조달 앱: 보안상 실제 데이터(기관·공고명·금액·번호)는 흐리게 처리한 화면
 // 공공 조달 모바일 웹앱: 기관명·주소·공고명·사용자명은 흐리게 처리
@@ -253,7 +254,7 @@ export interface ProjectInfo {
   /** 대표 이미지에서 보여줄 위치 (object-position). 기본은 가운데 */
   imagePosition?: string
   thumbs: string[]
-  /** [image, ...thumbs] 순서의 이미지 제목 (작업 목록 카드에 표시) */
+  /** [image, ...thumbs] 순서의 이미지 제목 (중복 제거 후) (작업 목록 카드에 표시) */
   imageTitles?: string[]
   /** 메이슨리 카드 높이 (데스크톱) */
   cardHeight: number
@@ -269,6 +270,12 @@ export const PROJECTS: ProjectInfo[] = [
     title: ['WEB DESIGN', '& PUBLISHING'],
     role: 'UX/UI 디자인 · 웹 퍼블리싱',
     items: [
+      {
+        title: '(주)아이엔소프트 홈페이지 리뉴얼',
+        sub: '반응형 웹 디자인 · 퍼블리싱 · PC / Tablet / MO — 메인, 솔루션(AX OS), 서비스, 사업 실적, 연혁, 회사소개까지 AI 인프라 기업의 브랜드 방향에 맞춰 다크 블루 톤으로 리뉴얼하고 반응형으로 퍼블리싱했습니다.',
+        pages: webInsoftPages,
+        href: 'https://in-soft.co.kr/',
+      },
       { title: '바니마니 반응형 웹앱 홈페이지' },
       { title: '엠랩(Mlab) 반응형 웹앱 홈페이지' },
       { title: '케이사인 반응형 웹앱 홈페이지' },
@@ -307,9 +314,10 @@ export const PROJECTS: ProjectInfo[] = [
         screens: ['앱 접근권한 안내', '로그인 방식 선택', '메인 (로그인 후)', '전체메뉴', '통합검색 결과', '설정'],
       },
     ],
-    image: web01,
-    thumbs: [web02],
-    imageTitles: ['바니마니 · 엠랩(Mlab) 반응형 웹앱 홈페이지', '케이사인 · 외교부 행정전자서명인증센터 · 반응형 웹앱 홈페이지'],
+    // 대표 이미지: 아이엔소프트 리뉴얼 키비주얼 (메인 · 서브페이지 반응형)
+    image: webInsoftPages[0],
+    thumbs: [web01, web02],
+    imageTitles: ['(주)아이엔소프트 홈페이지 리뉴얼', '바니마니 · 엠랩(Mlab) 반응형 웹앱 홈페이지', '케이사인 · 외교부 행정전자서명인증센터 · 반응형 웹앱 홈페이지'],
     cardHeight: 520,
   },
   {

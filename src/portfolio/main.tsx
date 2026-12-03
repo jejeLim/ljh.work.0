@@ -98,7 +98,7 @@ const WORK_TAB: Record<string, string> = {
   print: '인쇄물 · POP',
 }
 const WORK_SUB: Record<string, string> = {
-  web: 'S&I · SK브로드밴드 · LG U+ · 바니마니 · 엠랩(Mlab) · 케이사인 외',
+  web: '아이엔소프트 · S&I · SK브로드밴드 · LG U+ · 한국도로공사 외',
   app: '앱 UX/UI · 화면 설계 · 공공 전자조달 앱',
   ppt: '회사소개서 · 제안 발표 · 전략 보고서',
   branding: '로고 · BI · CI',
@@ -344,7 +344,8 @@ function WorkDetail({ p, onOpen }: { p: ProjectInfo; onOpen: (images: LightboxIm
   const plain = p.items.filter((it) => !it.pages?.length)
   // 작업에 묶이지 않은 대표 이미지 · 썸네일 (로고, SNS 등)
   const inDecks = new Set(decks.flatMap((it) => it.pages!))
-  const gallery = toImages(uniq([p.image, ...p.thumbs]).filter((src) => !inDecks.has(src)), p.label)
+  const allImages = uniq([p.image, ...p.thumbs])
+  const gallery = toImages(allImages.filter((src) => !inDecks.has(src)), p.label)
 
   return (
     <div key={p.id} className={s.detail} aria-live="polite">
@@ -379,7 +380,7 @@ function WorkDetail({ p, onOpen }: { p: ProjectInfo; onOpen: (images: LightboxIm
                 <span className={s.detailImg}>
                   <img src={img.src} alt="" loading="lazy" style={i === 0 ? ({ objectPosition: p.imagePosition } as CSSProperties) : undefined} />
                 </span>
-                {p.imageTitles?.[i] && <strong>{p.imageTitles[i]}</strong>}
+                {p.imageTitles?.[allImages.indexOf(img.src)] && <strong>{p.imageTitles[allImages.indexOf(img.src)]}</strong>}
               </button>
             </li>
           ))}
