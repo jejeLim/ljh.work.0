@@ -9,16 +9,20 @@ const logo = (file: string) => brandLogos[`../../../assets/portfolio/brands/${fi
 const BRANDS: { name: string; file: string; w: number; h: number; crop?: [w: number, h: number, left: number, top: number]; dark?: boolean; multiply?: boolean }[] = [
   { name: 'LG U+', file: 'lguplus.svg', w: 118, h: 32.5 },
   { name: 'SK브로드밴드', file: '', w: 122, h: 40 },
+  { name: '외교부', file: 'mofa.png', w: 140, h: 40.1 },
+  { name: '한국도로공사서비스', file: 'exs.png', w: 140, h: 18.4 },
   { name: 'S&I Corp.', file: 'sni.png', w: 99.7, h: 40 },
+  { name: '외교부 행정전자서명 인증관리센터', file: 'mofa-gpki.png', w: 140, h: 38.1 },
+  { name: 'NH선물', file: 'nhfutures.png', w: 140, h: 33.3 },
   { name: 'Banimani', file: 'banimani.jpg', w: 125.6, h: 40, crop: [221.24, 903.38, -99.7, -30.29] },
-  { name: 'MODENY', file: 'modeny.jpg', w: 77, h: 52, crop: [294.12, 555.56, -132.35, -367.92], dark: true },
   { name: 'Dfinite', file: 'dfinite.png', w: 118, h: 32.9 },
   { name: '케이사인', file: 'ksign.png', w: 140, h: 21.3 },
   { name: '엠랩', file: 'mlab.png', w: 52, h: 52 },
   { name: 'Joseon Global', file: 'joseon.png', w: 83.2, h: 52, multiply: true },
-  { name: '외교부 행정전자서명 인증관리센터', file: 'mofa-gpki.png', w: 140, h: 38.1 },
-  { name: 'NH선물', file: 'nhfutures.png', w: 140, h: 33.3 },
   { name: '그라운드케이', file: 'groundk.png', w: 84, h: 24.4 },
+  { name: '아이엔소프트', file: 'insoft.png', w: 117, h: 44 },
+  // 흰색 로고라 어두운 타일
+  { name: '딥에이전시', file: 'deepagency.png', w: 133, h: 28, dark: true },
 ]
 
 // SK브로드밴드 로고는 시안에서 벡터 3조각으로 나뉘어 있어 위치(inset %)대로 겹쳐 놓는다

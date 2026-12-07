@@ -29,6 +29,7 @@ const webOm7Pages = toPages(import.meta.glob<string>('../assets/works/web-om7/*.
 const webSniPages = toPages(import.meta.glob<string>('../assets/works/web-sni/*.jpg', { eager: true, import: 'default' }))
 const webSkbPages = toPages(import.meta.glob<string>('../assets/works/web-skb/*.jpg', { eager: true, import: 'default' }))
 const webInsoftPages = toPages(import.meta.glob<string>('../assets/works/web-insoft/*.jpg', { eager: true, import: 'default' }))
+const webDeepPages = toPages(import.meta.glob<string>('../assets/works/web-deep/*.jpg', { eager: true, import: 'default' }))
 const webExPages = toPages(import.meta.glob<string>('../assets/works/web-ex/*.jpg', { eager: true, import: 'default' }))
 // 공공 조달 앱: 보안상 실제 데이터(기관·공고명·금액·번호)는 흐리게 처리한 화면
 // 공공 조달 모바일 웹앱: 기관명·주소·공고명·사용자명은 흐리게 처리
@@ -275,6 +276,12 @@ export const PROJECTS: ProjectInfo[] = [
         sub: '반응형 웹 디자인 · 퍼블리싱 · PC / Tablet / MO — 메인, 솔루션(AX OS), 서비스, 사업 실적, 연혁, 회사소개까지 AI 인프라 기업의 브랜드 방향에 맞춰 다크 블루 톤으로 리뉴얼하고 반응형으로 퍼블리싱했습니다.',
         pages: webInsoftPages,
         href: 'https://in-soft.co.kr/',
+      },
+      {
+        title: '(주)딥에이전시 홈페이지 반응형 퍼블리싱',
+        sub: '반응형 웹 퍼블리싱 · PC / Tablet / MO — 메인, 포트폴리오, 문의하기까지 영상 · 마케팅 에이전시의 다크 톤 브랜드 사이트를 세 가지 해상도에 맞춰 반응형으로 퍼블리싱했습니다.',
+        pages: webDeepPages,
+        href: 'https://www.deepagency.co.kr/',
       },
       { title: '바니마니 반응형 웹앱 홈페이지' },
       { title: '엠랩(Mlab) 반응형 웹앱 홈페이지' },
