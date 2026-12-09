@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────
 // 랜딩페이지 케이스 스터디 데이터
-// 근거: 피그마(W7oK9dneOtJfgEcciSeDWD — Foundations & Components, Desktop 1440 / Tablet 834 / Mobile 390)와
+// 근거: h · i · j 는 피그마 PJhUb3OEhhkABSvH9GvgqX(Desktop 1440). 나머지는 피그마(W7oK9dneOtJfgEcciSeDWD — Foundations & Components, Desktop 1440 / Tablet 834 / Mobile 390)와
 //       각 페이지 원본 CSS의 :root 변수·컴포넌트 클래스·미디어쿼리
 // ─────────────────────────────────────────────────────────
 import aDesktop from '@/assets/sites/a.jpg'
@@ -24,8 +24,17 @@ import fMobile from '@/assets/sites/f-mobile.jpg'
 import gDesktop from '@/assets/sites/g.jpg'
 import gTablet from '@/assets/sites/g-tablet.jpg'
 import gMobile from '@/assets/sites/g-mobile.jpg'
+import hDesktop from '@/assets/sites/h.jpg'
+import hTablet from '@/assets/sites/h-tablet.jpg'
+import hMobile from '@/assets/sites/h-mobile.jpg'
+import iDesktop from '@/assets/sites/i.jpg'
+import iTablet from '@/assets/sites/i-tablet.jpg'
+import iMobile from '@/assets/sites/i-mobile.jpg'
+import jDesktop from '@/assets/sites/j.jpg'
+import jTablet from '@/assets/sites/j-tablet.jpg'
+import jMobile from '@/assets/sites/j-mobile.jpg'
 
-export type CaseId = 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g'
+export type CaseId = 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' | 'i' | 'j'
 
 export interface ColorToken {
   name: string
@@ -633,6 +642,221 @@ export const CASES: CaseStudyInfo[] = [
         '히어로 제목 clamp(32px, 3.7vw, 54px), 푸터 타이포 clamp(40px, 7vw, 96px)',
         '포인터 추적 효과(블롭 · 스포트라이트 · 푸터 빛)는 fine pointer 에서만 동작',
         'prefers-reduced-motion 설정 시 자동 재생 · 플리퍼 · 디코드 생략',
+      ],
+    },
+  },
+  {
+    id: 'h',
+    num: '08',
+    name: 'LITHE',
+    kicker: '스털링 실버 주얼리',
+    tagline: '빛이 닿은 자리에 남는 형태. 돌과 그림자, 은빛 톤으로 정리한 핸드메이드 실버 주얼리 랜딩페이지입니다.',
+    accent: '#7b7b76',
+    accent2: '#3f4a3c',
+    meta: [
+      { label: 'Type', value: '주얼리 브랜드 랜딩페이지' },
+      { label: 'Role', value: 'Figma 디자인 · 반응형 퍼블리싱' },
+      { label: 'Breakpoints', value: '1024px · 640px' },
+      { label: 'Stack', value: 'React · SCSS' },
+    ],
+    fonts: ['Jost 300 · 400', 'Noto Sans KR 300 · 400 · 500'],
+    fontLink: 'https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Noto+Sans+KR:wght@300;400;500&display=swap',
+    concept: {
+      title: 'Stone · Shadow · Silver',
+      body: [
+        '"완벽하게 매끈한 은은 없다"는 문장에서 출발했습니다. 돌 표면과 창 그림자가 드리운 사진을 중심에 두고, 회색 계열 배경(#ECEBE8 · #DCDBD6) 위에 얇은 Jost 라이트 타이포만 올려 은빛 질감이 먼저 보이도록 했습니다.',
+        '색은 거의 쓰지 않고, 관리 안내 섹션에만 이끼색(#3F4A3C)을 깔아 은이 시간에 따라 변하는 이야기를 분리했습니다. 착용 사진은 크기와 높이를 엇갈려 배치해 진열이 아닌 일상 속 주얼리를 보여 줍니다.',
+      ],
+      keywords: ['Jewelry', 'Editorial', 'Stone Grey', 'Light Type', 'Hand-forged'],
+      layout: [
+        '최대 폭 1176px 컨테이너, 히어로만 좌측 텍스트 + 우측 풀블리드 사진',
+        'Hero → Features → About → Collection → Worn → Atelier → Care → FAQ → Letter 순서',
+        '착용 사진 2장을 637 : 518 비율로, 오른쪽 사진을 130px 내려 엇갈림',
+        '구분은 선(#C9C8C3)과 배경 톤 변화만으로, 그림자 · 라운드 없음',
+      ],
+    },
+    colors: [
+      { name: 'Paper', value: '#ECEBE8', role: '기본 배경', light: true },
+      { name: 'Stone', value: '#DCDBD6', role: 'Worn 섹션 배경', light: true },
+      { name: 'Ink', value: '#1B1B1A', role: '본문 · 버튼 · 푸터' },
+      { name: 'Muted', value: '#5B5B57', role: '보조 텍스트 · 코드' },
+      { name: 'Shadow', value: '#7B7B76', role: '두 번째 제목 줄' },
+      { name: 'Moss', value: '#3F4A3C', role: 'Material & care 배경' },
+      { name: 'Line', value: '#C9C8C3', role: '구분선', light: true },
+    ],
+    type: [
+      { name: 'Logo · Jost 400', sample: 'LITHE', family: 'Jost', size: 28, weight: 400, letterSpacing: '0.42em' },
+      { name: 'Hero · Jost 300', sample: 'Light leaves a mark', family: 'Jost', size: 56, weight: 300, letterSpacing: '-0.02em' },
+      { name: 'Heading · Jost 300', sample: 'Made by hand, one at a time', family: 'Jost', size: 36, weight: 300, letterSpacing: '-0.01em' },
+      { name: 'Label · Jost 300 Caps', sample: 'STERLING SILVER 925', family: 'Jost', size: 12, weight: 300, letterSpacing: '0.26em' },
+      { name: 'Body · Noto Sans KR 300', sample: '망치 자국과 녹아 흐른 결까지가 한 점의 주얼리입니다.', family: "'Noto Sans KR'", size: 15, weight: 300 },
+    ],
+    components: [
+      { name: 'Split Nav', desc: '메뉴를 좌우로 나누고 로고를 가운데 둔 3단 내비게이션.', usage: '상단' },
+      { name: 'Square Buttons', desc: '채움 · 선 두 가지 직각 버튼. 호버하면 채움과 선이 서로 바뀝니다.', usage: 'Hero' },
+      { name: 'Product Card', desc: '4:5 사진, 이름과 코드(R — 01), 설명, 가격 줄. 호버 시 사진이 천천히 확대됩니다.', usage: 'Collection' },
+      { name: 'Staggered Figures', desc: '크기와 시작 높이가 다른 두 착용 사진과 캡션.', usage: 'Worn' },
+      { name: 'Process List', desc: '번호 · 단계명 · 설명을 선으로 나눈 4단계 목록.', usage: 'Atelier' },
+      { name: 'Care Grid', desc: '2 × 2 관리 수칙. 위쪽 선과 영문 라벨.', usage: 'Material & care' },
+      { name: 'Accordion', desc: 'details 기반 FAQ. + 아이콘이 열리면 ×로 회전합니다.', usage: 'Questions' },
+      { name: 'Letter Form', desc: '밑줄 입력과 꽉 찬 버튼, 제출하면 완료 문구로 바뀝니다.', usage: 'Footer' },
+    ],
+    sections: ['Hero', 'Features', 'About', 'Collection', 'Worn', 'Atelier', 'Material & care', 'Questions', 'Letter · Footer'],
+    responsive: {
+      intro: '1440 시안의 여백과 비율을 그대로 옮기고, 1024px 이하에서는 히어로와 2단 섹션을 세로로 쌓아 사진이 화면 폭을 다 쓰도록 했습니다.',
+      breakpoints: [
+        { label: 'Desktop', width: 1440, image: hDesktop, notes: ['좌우 분리 내비 · 히어로 2단', '컬렉션 4열 · 착용 사진 엇갈림', '섹션 여백 128 ~ 144px'] },
+        { label: 'Tablet', width: 834, image: hTablet, notes: ['메뉴 → 버거 버튼 · 펼침 메뉴', '히어로 세로 쌓기 · 사진 4:3', '컬렉션 2열 · 2단 섹션 1열'] },
+        { label: 'Mobile', width: 390, image: hMobile, notes: ['히어로 사진 1:1', '착용 사진 1열 · 두 번째 사진 82% 오른쪽 정렬', '관리 수칙 1열 · 여백 72px'] },
+      ],
+      rules: [
+        '컨테이너 폭 min(1176px, 100% - 48px), 모바일 100% - 40px',
+        '히어로 제목 clamp(56px, 7.6vw, 109px), 섹션 제목 clamp(36px, 4vw, 57.6px)',
+        '사진은 비율(4:5 · 3:2)로 고정하고 object-fit: cover',
+        'FAQ는 details · summary로 스크립트 없이 열고 닫기',
+      ],
+    },
+  },
+  {
+    id: 'i',
+    num: '09',
+    name: 'NORU',
+    kicker: '원목 가구 아틀리에',
+    tagline: '오래 머무는 자리를 만듭니다. 어두운 우드 톤과 테라코타 포인트로 정리한 주문 제작 원목 가구 랜딩페이지입니다.',
+    accent: '#a5532e',
+    accent2: '#5a3d2b',
+    dark: true,
+    meta: [
+      { label: 'Type', value: '가구 브랜드 · 쇼룸 예약 랜딩페이지' },
+      { label: 'Role', value: 'Figma 디자인 · 반응형 퍼블리싱' },
+      { label: 'Breakpoints', value: '1024px · 640px' },
+      { label: 'Stack', value: 'React · SCSS' },
+    ],
+    fonts: ['IBM Plex Sans KR 300 · 400 · 500 · 600', 'Archivo 500'],
+    fontLink: 'https://fonts.googleapis.com/css2?family=Archivo:wght@500&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap',
+    concept: {
+      title: 'Warm wood · Terracotta · Quiet form',
+      body: [
+        '"좋은 가구는 눈에 띄기보다 곁에 남는다"는 브랜드 문장에 맞춰, 해 질 녘 거실 사진을 풀블리드로 깔고 그 위에 큰 한글 헤드라인만 얹었습니다. 포인트 색은 나무와 어울리는 테라코타(#A5532E) 하나로 제한했습니다.',
+        '밝은 리넨 톤(#E9E7E2)과 짙은 차콜(#1B1C1A) 섹션을 번갈아 두어 컬렉션 → 제작 과정 → 소재 → 쇼룸으로 흐름을 끊어 읽게 했고, 소재는 실제 색 칩으로 보여 줍니다.',
+      ],
+      keywords: ['Furniture', 'Dark Wood', 'Terracotta', 'Material Chips', 'Showroom'],
+      layout: [
+        '최대 폭 1121.6px 컨테이너, 히어로는 860px 풀블리드 사진 위 투명 헤더',
+        'Hero → Philosophy → Collection → Craft → Material → Showroom → Footer 순서',
+        '스크롤하면 투명 헤더가 반투명 차콜 배경으로 바뀌며 높이가 줄어듦',
+        '소재 4칸은 1px 간격 그리드로 선을 만들어 표처럼 정리',
+      ],
+    },
+    colors: [
+      { name: 'Linen', value: '#E9E7E2', role: '기본 배경', light: true },
+      { name: 'Charcoal', value: '#1B1C1A', role: '본문 · Craft · 푸터 배경' },
+      { name: 'Terracotta', value: '#A5532E', role: '버튼 · 라벨' },
+      { name: 'Clay', value: '#D08A63', role: '어두운 배경 위 라벨' },
+      { name: 'Paper', value: '#F2F1ED', role: '어두운 배경 위 글자', light: true },
+      { name: 'Stone', value: '#D3D1CA', role: 'Showroom 배경', light: true },
+      { name: 'Walnut', value: '#5A3D2B', role: '소재 칩' },
+    ],
+    type: [
+      { name: 'Hero · IBM Plex Sans KR 500', sample: '오래 머무는 자리를 만듭니다', family: "'IBM Plex Sans KR'", size: 44, weight: 500, letterSpacing: '-0.03em' },
+      { name: 'Heading · IBM Plex Sans KR 500', sample: '못 하나 없이, 나무와 나무로', family: "'IBM Plex Sans KR'", size: 32, weight: 500, letterSpacing: '-0.03em' },
+      { name: 'Product · Archivo 500', sample: 'Sol Lounge Chair', family: 'Archivo', size: 22, weight: 500, letterSpacing: '-0.01em' },
+      { name: 'Label · Archivo 500', sample: '2027 COLLECTION — STILL', family: 'Archivo', size: 12, weight: 500, letterSpacing: '0.13em' },
+      { name: 'Body · IBM Plex Sans KR 300', sample: '한 그루의 나무에서 한 점의 가구까지.', family: "'IBM Plex Sans KR'", size: 16, weight: 300 },
+    ],
+    components: [
+      { name: 'Transparent Header', desc: '히어로 위에 투명하게 얹혔다가 스크롤하면 블러 배경이 깔리는 고정 헤더.', usage: '상단' },
+      { name: 'Full-bleed Hero', desc: '사진 위 28% 어두운 막, 아래쪽에 맞춘 헤드라인과 두 버튼.', usage: 'Hero' },
+      { name: 'Product Card', desc: '4:5 사진, 제품명과 번호, 설명, 소재 줄로 구성된 카드.', usage: 'Collection' },
+      { name: 'Process List', desc: '테라코타 번호와 단계명, 설명을 선으로 나눈 3단계.', usage: 'Craft' },
+      { name: 'Material Chips', desc: '실제 소재 색을 64px 칩으로 보여 주는 4칸 표. 호버 시 칩이 살짝 커집니다.', usage: 'Material' },
+      { name: 'Info List + CTA', desc: '위치 · 운영 · 문의 정보 줄과 꽉 찬 예약 버튼.', usage: 'Showroom' },
+    ],
+    sections: ['Hero', 'Philosophy', 'Collection', 'Craft', 'Material', 'Showroom', 'Footer'],
+    responsive: {
+      intro: '데스크톱의 큰 사진 비율은 유지하고, 태블릿부터 텍스트와 사진을 세로로 쌓아 읽는 순서를 지켰습니다.',
+      breakpoints: [
+        { label: 'Desktop', width: 1440, image: iDesktop, notes: ['히어로 860px · 투명 헤더', '컬렉션 3열 · Craft 2단', '소재 4칸 표'] },
+        { label: 'Tablet', width: 834, image: iTablet, notes: ['메뉴 → 버거 버튼 · 펼침 메뉴', 'Craft · Showroom 1열', '소재 2 × 2'] },
+        { label: 'Mobile', width: 390, image: iMobile, notes: ['히어로 사진 초점 오른쪽으로 이동', '컬렉션 1열', '소재 칩 48px · 여백 72px'] },
+      ],
+      rules: [
+        '컨테이너 폭 min(1121.6px, 100% - 48px), 모바일 100% - 40px',
+        '히어로 제목 clamp(44px, 5.6vw, 80px), 섹션 제목 clamp(30px, 3.1vw, 44px)',
+        '히어로 높이 min(860px, 100svh)로 태블릿 · 모바일 첫 화면에 맞춤',
+        '헤더 배경 전환은 스크롤 40px 기준 passive 리스너 하나로 처리',
+      ],
+    },
+  },
+  {
+    id: 'j',
+    num: '10',
+    name: 'SERA',
+    kicker: '실크 원단 아틀리에',
+    tagline: 'Woven from light. 플럼과 크림 톤 위에 아치형 이미지를 반복한 실크 원단 아틀리에 랜딩페이지입니다.',
+    accent: '#4a2340',
+    accent2: '#a9a77c',
+    meta: [
+      { label: 'Type', value: '원단 B2B · 스와치 신청 랜딩페이지' },
+      { label: 'Role', value: 'Figma 디자인 · 반응형 퍼블리싱' },
+      { label: 'Breakpoints', value: '1024px · 640px' },
+      { label: 'Stack', value: 'React · SCSS' },
+    ],
+    fonts: ['Italiana 400', 'Cinzel Decorative 400', 'Hahmlet 300 · 400', 'Noto Sans KR 300 · 400 · 500'],
+    fontLink: 'https://fonts.googleapis.com/css2?family=Cinzel+Decorative&family=Hahmlet:wght@300;400&family=Italiana&family=Noto+Sans+KR:wght@300;400;500&display=swap',
+    concept: {
+      title: 'Layered silk · Plum & cream · Arch',
+      body: [
+        '"실크는 겹칠수록 깊어진다"는 문장을 시각 언어로 삼았습니다. 크림(#F7F0E6) 바탕에 깊은 플럼(#4A2340 · #1F141F)을 겹치고, 원단 사진은 모두 위가 둥근 아치나 아래가 둥근 반원으로 잘라 천이 흘러내리는 느낌을 반복했습니다.',
+        '영문은 가는 Italiana, 한글 제목은 세리프 Hahmlet으로 맞춰 우아한 결을 만들고, 컬러 차트 · 품질 기준 · 관리법 · 스와치 신청 폼까지 디자이너와 아틀리에가 실제로 주문을 결정하는 흐름으로 구성했습니다.',
+      ],
+      keywords: ['Textile', 'Silk', 'Plum & Cream', 'Arch Frame', 'B2B Form'],
+      layout: [
+        '최대 폭 1121.6px 컨테이너, 히어로는 좌측 텍스트 + 오른쪽 끝까지 붙은 사진',
+        'Hero → Features → Material → Fabric → Colour → For whom → Atelier → Quality → Care → FAQ → Swatch → Footer 순서',
+        '원단 카드와 공방 사진은 위 아치, 컬러 사진은 아래 반원으로 잘라 대비',
+        '밝은 섹션 사이에 짙은 플럼 섹션 두 개(Atelier · Care)를 넣어 리듬 조절',
+      ],
+    },
+    colors: [
+      { name: 'Cream', value: '#F7F0E6', role: '기본 배경', light: true },
+      { name: 'Ink Plum', value: '#2A1A2A', role: '본문 · 버튼' },
+      { name: 'Aubergine', value: '#4A2340', role: '로고 · 선 버튼' },
+      { name: 'Night', value: '#1F141F', role: 'Atelier · Care 배경' },
+      { name: 'Lilac', value: '#C3A9BC', role: '어두운 배경 위 보조 텍스트', light: true },
+      { name: 'Sand', value: '#EFE6DA', role: 'Colour 배경', light: true },
+      { name: 'Gold', value: '#D2B48A', role: '푸터 로고', light: true },
+      { name: 'Wine', value: '#3A1626', role: '푸터 배경' },
+    ],
+    type: [
+      { name: 'Logo · Cinzel Decorative', sample: 'SERA', family: "'Cinzel Decorative'", size: 40, weight: 400, letterSpacing: '0.04em' },
+      { name: 'Hero · Italiana', sample: 'Woven from light', family: 'Italiana', size: 64, weight: 400, letterSpacing: '-0.01em' },
+      { name: 'Heading · Hahmlet 300', sample: '한 겹과 세 겹이 다른 색이 됩니다', family: 'Hahmlet', size: 34, weight: 300, letterSpacing: '-0.02em' },
+      { name: 'Fabric · Italiana', sample: 'Chiffon · Organza · Charmeuse', family: 'Italiana', size: 28, weight: 400 },
+      { name: 'Body · Noto Sans KR 300', sample: '네 가지 원단을 손바닥 크기로 잘라 보내 드립니다.', family: "'Noto Sans KR'", size: 15, weight: 300 },
+    ],
+    components: [
+      { name: 'Pill Buttons', desc: '완전한 둥근 모서리의 채움 · 선 버튼. 호버 시 플럼으로 채워집니다.', usage: 'Hero · Swatch' },
+      { name: 'Arch Card', desc: '위가 둥근 2:3 원단 사진, 영문 · 한글 이름, 설명, 쓰임새 줄.', usage: 'Fabric' },
+      { name: 'Colour Chips', desc: '위가 둥근 8색 칩과 영문 · 한글 색 이름. 호버 시 살짝 떠오릅니다.', usage: 'Colour' },
+      { name: 'Numbered Columns', desc: '굵은 선 위 번호 · 대상 · 설명 · 원단 3열.', usage: 'For whom' },
+      { name: 'Definition List', desc: '영문 기준명 + 한글 설명으로 좋은 실크를 고르는 법 정리.', usage: 'Quality' },
+      { name: 'Accordion', desc: 'details 기반 FAQ, 세리프 질문과 회전하는 + 아이콘.', usage: 'Questions' },
+      { name: 'Swatch Form', desc: '이름 · 이메일 밑줄 입력과 둥근 신청 버튼, 제출 후 완료 문구.', usage: 'Swatch' },
+    ],
+    sections: ['Hero', 'Features', 'Material', 'Fabric', 'Colour', 'For whom', 'Atelier', 'Quality', 'Care', 'Questions', 'Swatch', 'Footer'],
+    responsive: {
+      intro: '아치 · 반원 프레임은 border-radius 999px로 만들어 어떤 폭에서도 모양이 유지되고, 태블릿부터 2단을 1열로 쌓습니다.',
+      breakpoints: [
+        { label: 'Desktop', width: 1440, image: jDesktop, notes: ['히어로 2단 · 사진 오른쪽 끝까지', '원단 4열 · 컬러 칩 4 × 2', '품질 · FAQ 400 : 641 2단'] },
+        { label: 'Tablet', width: 834, image: jTablet, notes: ['메뉴 → 버거 버튼 · 펼침 메뉴', '원단 2열 · 2단 섹션 1열', '관리 수칙 2 × 2'] },
+        { label: 'Mobile', width: 390, image: jMobile, notes: ['히어로 사진 4:3', '컬러 칩 높이 64px로 4열 유지', '관리 수칙 1열 · 여백 72px'] },
+      ],
+      rules: [
+        '컨테이너 폭 min(1121.6px, 100% - 48px), 모바일 100% - 40px',
+        '히어로 왼쪽 여백 max(24px, 50vw - 560.8px)로 컨테이너 선에 맞춤',
+        '히어로 제목 clamp(64px, 7.4vw, 106.56px), 섹션 제목 clamp(32px, 3.5vw, 50px)',
+        '아치 프레임은 border-radius 999px, 사진은 object-fit: cover',
       ],
     },
   },

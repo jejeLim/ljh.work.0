@@ -48,13 +48,23 @@ import siteD from '@/assets/sites/d.jpg'
 import siteE from '@/assets/sites/e.jpg'
 import siteF from '@/assets/sites/f.jpg'
 import siteG from '@/assets/sites/g.jpg'
+import siteH from '@/assets/sites/h.jpg'
+import siteI from '@/assets/sites/i.jpg'
+import siteJ from '@/assets/sites/j.jpg'
 
 // ── 기본 정보 ─────────────────────────────────────────────
+// 경력: 2014년 9월 첫 근무부터 공백 없이 이어짐. 방문한 날짜 기준으로 자동 계산
+const careerTotal = (() => {
+  const now = new Date()
+  return (now.getFullYear() - 2014) * 12 + now.getMonth() - 8
+})()
+export const CAREER_YM = { years: Math.floor(careerTotal / 12), months: careerTotal % 12 }
+
 export const PROFILE = {
   nameEn: 'LIM JIHYE',
   nameKo: '임지혜',
   role: 'UX/UI Designer & Web Publisher',
-  years: 12,
+  years: CAREER_YM.years,
   since: 2014,
   ownership: '본인 진행 100%',
 } as const
@@ -85,7 +95,7 @@ export const NAV_LINKS = [
 
 // ── Websites (피그마 시안 → 직접 코딩한 랜딩페이지, React로 변환) ──
 export interface WebsiteInfo {
-  id: 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g'
+  id: 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' | 'i' | 'j'
   name: string
   kicker: string
   desc: string
@@ -170,6 +180,36 @@ export const WEBSITES: WebsiteInfo[] = [
     href: './sites/g/',
     caseHref: './case/g/',
     image: siteG,
+  },
+  {
+    id: 'h',
+    name: 'LITHE',
+    kicker: '스털링 실버 주얼리',
+    desc: '돌과 그림자, 은빛 톤으로 정리한 핸드메이드 실버 주얼리 랜딩페이지. Jost 라이트 타이포와 넓은 여백, 엇갈린 착용 사진 배치로 갤러리 같은 분위기를 만들었습니다.',
+    tags: ['Jewelry', 'Editorial', 'Stone Grey', 'Minimal'],
+    href: './sites/h/',
+    caseHref: './case/h/',
+    image: siteH,
+  },
+  {
+    id: 'i',
+    name: 'NORU',
+    kicker: '원목 가구 아틀리에',
+    desc: '어두운 우드 톤과 테라코타 포인트로 정리한 주문 제작 원목 가구 랜딩페이지. 풀블리드 히어로, 제작 과정, 소재 칩, 쇼룸 예약까지 브랜드의 결을 차분하게 담았습니다.',
+    tags: ['Furniture', 'Dark Wood', 'Terracotta', 'Showroom'],
+    href: './sites/i/',
+    caseHref: './case/i/',
+    image: siteI,
+  },
+  {
+    id: 'j',
+    name: 'SERA',
+    kicker: '실크 원단 아틀리에',
+    desc: '플럼과 크림 톤 위에 아치형 이미지를 반복한 실크 원단 아틀리에 랜딩페이지. 원단 카드, 컬러 차트, 품질 · 관리 안내와 스와치 신청 폼까지 B2B 흐름으로 구성했습니다.',
+    tags: ['Textile', 'Plum & Cream', 'Arch', 'B2B Form'],
+    href: './sites/j/',
+    caseHref: './case/j/',
+    image: siteJ,
   },
 ]
 

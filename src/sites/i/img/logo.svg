@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="117" height="30" viewBox="0 0 117 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Logo mark" clip-path="url(#clip0_0_9)">
+<path id="Vector" d="M3 29.625V12.75C3 10.1641 4.02723 7.68419 5.85571 5.85571C7.68419 4.02723 10.1641 3 12.75 3C15.3359 3 17.8158 4.02723 19.6443 5.85571C21.4728 7.68419 22.5 10.1641 22.5 12.75V29.625" stroke-width="5.25" stroke-linejoin="round" stroke="#F2F1ED"/>
+<path id="Vector_2" d="M45.75 3C51.1348 3 55.5 7.36522 55.5 12.75V17.25C55.5 22.6348 51.1348 27 45.75 27C40.3652 27 36 22.6348 36 17.25V12.75C36 7.36522 40.3652 3 45.75 3Z" stroke-width="5.25" stroke-linejoin="round" stroke="#F2F1ED"/>
+<path id="Vector_3" d="M69 29.625V12.75C69 10.1641 70.0272 7.68419 71.8557 5.85571C73.6842 4.02723 76.1641 3 78.75 3H82.5" stroke-width="5.25" stroke-linejoin="round" stroke="#F2F1ED"/>
+<path id="Vector_4" d="M94.5 0.375V17.25C94.5 19.8359 95.5272 22.3158 97.3557 24.1443C99.1842 25.9728 101.664 27 104.25 27C106.836 27 109.316 25.9728 111.144 24.1443C112.973 22.3158 114 19.8359 114 17.25V0.375" stroke-width="5.25" stroke-linejoin="round" stroke="#F2F1ED"/>
+</g>
+<defs>
+<clipPath id="clip0_0_9">
+<rect width="117" height="30" fill="white"/>
+</clipPath>
+</defs>
+</svg>

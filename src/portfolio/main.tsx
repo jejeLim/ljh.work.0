@@ -1,7 +1,7 @@
 import { StrictMode, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@/styles/global.scss'
-import { CONTACT, PROJECTS, WEBSITES, type ProjectInfo } from '@/data/portfolio'
+import { CAREER_YM, CONTACT, PROJECTS, WEBSITES, type ProjectInfo } from '@/data/portfolio'
 import { useReveal } from '@/hooks/useReveal'
 import { useInView } from '@/hooks/useInView'
 import { useCountUp } from '@/hooks/useCountUp'
@@ -224,15 +224,15 @@ function Hero() {
 function Skills() {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { threshold: 0.4 })
-  const years = useCountUp(11, inView, 1600)
-  const months = useCountUp(8, inView, 1600)
+  const years = useCountUp(CAREER_YM.years, inView, 1600)
+  const months = useCountUp(CAREER_YM.months, inView, 1600)
 
   return (
     <section id="skills" className={s.skills}>
       <div className={s.skillsInner}>
         <div className={s.skillsLeft}>
           <Eyebrow num="01" label="Skills & Tools" />
-          <div ref={ref} className={s.career} aria-label="경력 11년 8개월">
+          <div ref={ref} className={s.career} aria-label={`경력 ${CAREER_YM.years}년 ${CAREER_YM.months}개월`}>
             <p className={s.careerYears}>
               <span className={s.careerNum}>{years}</span>
               <em>years</em>
@@ -594,7 +594,7 @@ function About() {
               <Reveal className={s.member}>
                 <div className={s.memberHead}>
                   <strong>임지혜</strong>
-                  <span>11년+</span>
+                  <span>{CAREER_YM.years}년+</span>
                 </div>
                 <p>기획 · UX/UI 디자인 · 웹 퍼블리싱 · 프론트엔드</p>
               </Reveal>
