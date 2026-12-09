@@ -199,9 +199,18 @@ function Header() {
           </a>
         ))}
       </nav>
-      <a href="#contact" className={s.headerCta}>
-        프로젝트 문의
-      </a>
+      <div className={s.headerActions}>
+        <a href={CONTACT.instagram} className={s.headerInsta} target="_blank" rel="noopener noreferrer" aria-label="인스타그램 (새 창)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
+        <a href="#contact" className={s.headerCta}>
+          프로젝트 문의
+        </a>
+      </div>
       <button type="button" className={s.menuBtn} onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={open ? '메뉴 닫기' : '메뉴 열기'}>
         <i />
         <i />
@@ -642,7 +651,6 @@ function Contact() {
       <div className={s.inner}>
         <div className={s.contactMain}>
           <div>
-            <Eyebrow num="05" label="Contact" dark />
             <Reveal as="h2" variant="clip" className={s.contactTitle}>
               <span>
                 Let’s work <em>together.</em>

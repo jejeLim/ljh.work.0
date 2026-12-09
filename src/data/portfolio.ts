@@ -73,6 +73,7 @@ export const CONTACT = {
   email: 'ljh.work.0@gmail.com',
   mobile: '010 3021 4612',
   kakao: 'jeje.b',
+  instagram: 'https://www.instagram.com/j.mo_od?cnvx=dHppOWFiY3lwczVy',
   /**
    * 카카오톡 친구추가 링크.
    * 카카오톡 앱 > 친구 탭 > 친구 추가 > QR코드 > "링크 복사" 로 받은 주소(https://qr.kakao.com/talk/…)를 넣으면

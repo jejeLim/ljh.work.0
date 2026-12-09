@@ -157,12 +157,45 @@ $sans: 'Noto Sans KR', system-ui, sans-serif;
   }
 
   @include tablet {
-    margin-left: auto;
     padding: 8px 16px;
     font-size: 13px;
   }
   @include mobile {
     display: none;
+  }
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  @include tablet {
+    margin-left: auto;
+  }
+}
+
+.headerInsta {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  // 인스타그램 브랜드 그라데이션 (왼쪽 아래 노랑 → 오른쪽 위 보라)
+  background: linear-gradient(45deg, #fdd835 0%, #f77737 25%, #e1306c 55%, #c13584 78%, #5b51d8 100%);
+  color: $white;
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s $ease-out;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(#e1306c, 0.35);
+    transform: translateY(-1px);
+  }
+
+  @include tablet {
+    width: 32px;
+    height: 32px;
   }
 }
 
