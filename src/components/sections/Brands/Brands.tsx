@@ -10,6 +10,7 @@ const BRANDS: { name: string; file: string; w: number; h: number; crop?: [w: num
   { name: 'LG U+', file: 'lguplus.svg', w: 118, h: 32.5 },
   { name: 'SK브로드밴드', file: '', w: 122, h: 40 },
   { name: '외교부', file: 'mofa.png', w: 140, h: 40.1 },
+  { name: '국방부', file: 'mnd.png', w: 140, h: 35.5 },
   { name: '한국도로공사서비스', file: 'exs.png', w: 140, h: 18.4 },
   { name: 'S&I Corp.', file: 'sni.png', w: 99.7, h: 40 },
   { name: '외교부 행정전자서명 인증관리센터', file: 'mofa-gpki.png', w: 140, h: 38.1 },
