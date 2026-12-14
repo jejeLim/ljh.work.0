@@ -1,4 +1,5 @@
 // 메인·상세 페이지가 함께 쓰는 공통 요소: 푸터, 화면 폭 변수(--vw)
+import { useEffect, useRef } from 'react'
 import { CONTACT } from '@/data/portfolio'
 import { KakaoContact } from '@/components/ui/KakaoContact/KakaoContact'
 import { ScrollTop } from '@/components/ui/ScrollTop/ScrollTop'
@@ -56,4 +57,39 @@ export function ContactButton({ className }: { className?: string }) {
       <span className={s.ctaArrow}>↗</span>
     </KakaoContact>
   )
+}
+
+// 마우스 화살표 오른쪽 아래를 따라다니는 보라색 점 (파비콘의 점). 터치 기기는 CSS에서 숨긴다
+export function CursorDot() {
+  const ref = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    const el = ref.current!
+    const move = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
+      // transform이 아니라 translate: 클릭 때 scale 애니메이션이 점 자리를 기준으로 줄어들게
+      el.style.translate = `${e.clientX}px ${e.clientY}px`
+      el.style.opacity = '1'
+    }
+    const hide = () => (el.style.opacity = '0')
+    // 클릭하면 점 자리에서 pop! — 고리 하나 + 사방으로 튀는 작은 점 8개
+    const pop = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      const burst = document.createElement('span')
+      burst.className = s.cursorPop
+      burst.style.translate = `${e.clientX}px ${e.clientY}px`
+      burst.innerHTML = '<i></i>'.repeat(8)
+      document.body.append(burst)
+      setTimeout(() => burst.remove(), 600)
+      el.animate([{ scale: 1 }, { scale: 0.4 }, { scale: 1 }], { duration: 350, easing: 'ease-out' })
+    }
+    addEventListener('pointermove', move)
+    addEventListener('pointerdown', pop)
+    document.documentElement.addEventListener('mouseleave', hide)
+    return () => {
+      removeEventListener('pointermove', move)
+      removeEventListener('pointerdown', pop)
+      document.documentElement.removeEventListener('mouseleave', hide)
+    }
+  }, [])
+  return <span ref={ref} className={s.cursorDot} aria-hidden="true" />
 }

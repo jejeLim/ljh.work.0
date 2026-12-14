@@ -6,7 +6,7 @@ import { useScrolled } from '@/hooks/useScrolled'
 import { useInView } from '@/hooks/useInView'
 import { useCountUp } from '@/hooks/useCountUp'
 import { KakaoContact } from '@/components/ui/KakaoContact/KakaoContact'
-import { ContactButton, Footer, MAIL } from './shared'
+import { ContactButton, CursorDot, Footer, MAIL } from './shared'
 import { BRANDS, CAREER, STEPS, TOOLS, TOTAL_WORKS, WORK_TABS, type WorkCard } from './data'
 import heroSteel from '@/assets/renewal/fx/hero-steel.svg'
 import heroViolet from '@/assets/renewal/fx/hero-violet.svg'
@@ -523,6 +523,7 @@ function Renewal() {
         <Brands />
       </main>
       <Footer />
+      <CursorDot />
       <Menu open={menuOpen} onClose={() => setMenuOpen(false)} />
     </div>
   )

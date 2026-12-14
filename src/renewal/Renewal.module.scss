@@ -2187,3 +2187,82 @@ $line-grid: rgba(255, 255, 255, 0.16);
   font-family: $kr;
   cursor: pointer;
 }
+
+// 커서 옆 보라색 점 — 화살표 끝(포인터 좌표)에서 오른쪽 아래로 띄운다
+.cursorDot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  width: 8px;
+  height: 8px;
+  margin: 18px 0 0 14px;
+  border-radius: 50%;
+  background: #8b78d9;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+
+  @media (hover: none), (pointer: coarse) {
+    display: none;
+  }
+}
+
+// 클릭 시 pop! — .cursorDot 과 같은 자리(포인터 + 14, 18)의 점 중심에서 터진다
+.cursorPop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  pointer-events: none;
+
+  &::before,
+  i {
+    position: absolute;
+    top: 22px;
+    left: 18px;
+    border-radius: 50%;
+  }
+  // 퍼지는 고리
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    border: 2px solid #8b78d9;
+    animation: cursorRing 0.5s ease-out forwards;
+  }
+  // 사방으로 튀는 점
+  i {
+    width: 5px;
+    height: 5px;
+    margin: -2.5px 0 0 -2.5px;
+    background: #8b78d9;
+    animation: cursorSpark 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+  }
+  @for $n from 1 through 8 {
+    i:nth-child(#{$n}) {
+      --a: #{($n - 1) * 45deg};
+    }
+  }
+}
+@keyframes cursorRing {
+  from {
+    scale: 0.5;
+    opacity: 1;
+  }
+  to {
+    scale: 4.5;
+    opacity: 0;
+  }
+}
+@keyframes cursorSpark {
+  from {
+    transform: rotate(var(--a)) translateX(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: rotate(var(--a)) translateX(26px) scale(0.3);
+    opacity: 0;
+  }
+}

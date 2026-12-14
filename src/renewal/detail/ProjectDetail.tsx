@@ -4,7 +4,7 @@ import { StrictMode, type CSSProperties, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@/styles/global.scss'
 import { WORK_TABS } from '../data'
-import { ContactButton, Footer } from '../shared'
+import { ContactButton, CursorDot, Footer } from '../shared'
 import r from '../Renewal.module.scss'
 import s from './Detail.module.scss'
 
@@ -338,6 +338,7 @@ function ProjectDetail({ d }: { d: DetailData }) {
       </main>
 
       <Footer compact />
+      <CursorDot />
     </div>
   )
 }
