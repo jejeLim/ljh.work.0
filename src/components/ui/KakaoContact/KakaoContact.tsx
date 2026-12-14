@@ -9,6 +9,8 @@ interface Props {
   arrow?: boolean
   size?: 'sm' | 'md'
   className?: string
+  /** Pill 모양 대신 className만 쓴 평범한 버튼 (리뉴얼 '프로젝트 문의' 버튼) */
+  plain?: boolean
 }
 
 /**
@@ -16,7 +18,7 @@ interface Props {
  * - CONTACT.kakaoAddUrl 이 있으면 그 링크(QR 친구추가)로 바로 연결
  * - 없으면 ID(jeje.b)와 복사 버튼, 친구추가 방법을 보여주는 창을 연다
  */
-export function KakaoContact({ children, variant, arrow, size, className }: Props) {
+export function KakaoContact({ children, variant, arrow, size, className, plain }: Props) {
   const [open, setOpen] = useState(false)
   const [copied, setCopied] = useState(false)
 
@@ -32,6 +34,12 @@ export function KakaoContact({ children, variant, arrow, size, className }: Prop
   }, [open])
 
   if (CONTACT.kakaoAddUrl) {
+    if (plain)
+      return (
+        <a className={className} href={CONTACT.kakaoAddUrl} target="_blank" rel="noopener noreferrer">
+          {children}
+        </a>
+      )
     return (
       <Pill variant={variant} arrow={arrow} size={size} className={className} href={CONTACT.kakaoAddUrl} external>
         {children}
@@ -51,9 +59,15 @@ export function KakaoContact({ children, variant, arrow, size, className }: Prop
 
   return (
     <>
-      <Pill variant={variant} arrow={arrow} size={size} className={className} onClick={() => setOpen(true)}>
-        {children}
-      </Pill>
+      {plain ? (
+        <button type="button" className={className} onClick={() => setOpen(true)}>
+          {children}
+        </button>
+      ) : (
+        <Pill variant={variant} arrow={arrow} size={size} className={className} onClick={() => setOpen(true)}>
+          {children}
+        </Pill>
+      )}
 
       {open && (
         <div className={s.overlay} role="dialog" aria-modal="true" aria-labelledby="kakao-title" onClick={() => setOpen(false)}>

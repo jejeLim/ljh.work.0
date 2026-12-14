@@ -34,7 +34,7 @@ export function CaseStudy({ id }: Props) {
       {/* ── Top bar ── */}
       <header className={[s.bar, scrolled && s.barScrolled].filter(Boolean).join(' ')}>
         <div className={s.barInner}>
-          <a href={`${ROOT}#websites`} className={s.back}>
+          <a href={`${ROOT}old/#websites`} className={s.back}>
             ← Portfolio
           </a>
           <span className={s.barTitle}>
@@ -290,7 +290,7 @@ export function CaseStudy({ id }: Props) {
                 {prev.num} {prev.name}
               </b>
             </a>
-            <a href={`${ROOT}#websites`} className={s.footHome}>
+            <a href={`${ROOT}old/#websites`} className={s.footHome}>
               All websites
             </a>
             <a href={CASE(next.id)} className={[s.footLink, s.footLinkNext].join(' ')}>

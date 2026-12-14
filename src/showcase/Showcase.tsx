@@ -39,7 +39,7 @@ export function Showcase({ label, title, lead, notice, flowHead, flow, children,
 
   return (
     <>
-      <a href="../" className={s.home}>
+      <a href="../old/" className={s.home}>
         다른 디자인 보러가기 →
       </a>
       <main className={s.page}>

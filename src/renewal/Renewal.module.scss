@@ -1,0 +1,2189 @@
+// 리뉴얼 포트폴리오 (Figma PF-Re-Design 시안 2 — PC 1920 · Tablet 768 · Mobile 390)
+// 크기는 모두 u(시안 px)로 쓴다. --u 는 구간별 시안 폭에 맞춰 바뀌므로
+// PC는 1920 시안 값, 태블릿은 768 시안 값, 모바일은 390 시안 값을 그대로 옮겨 적으면 된다.
+
+@use './units' as *;
+
+$ink: #0e0e0e;
+$mute: #7c7c78;
+$serif: 'Cormorant Garamond', 'Pretendard Variable', serif;
+$infant: 'Cormorant Infant', 'Cormorant Garamond', serif;
+$inter: 'Inter', 'Pretendard Variable', system-ui, sans-serif;
+$kr: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+$line-dark: rgba(255, 255, 255, 0.18);
+$line-grid: rgba(255, 255, 255, 0.16);
+
+// 블러 원 SVG: 시안 레이어 박스(x, y, w, h)에 블러 여백 비율(px, py)만큼 넓혀 배치
+@mixin blob($x, $y, $w, $h, $px, $py) {
+  left: u($x - $w * $px);
+  top: u($y - $h * $py);
+  width: u($w * (1 + 2 * $px));
+  height: u($h * (1 + 2 * $py));
+}
+
+
+.page {
+  // PC: 1920 시안 기준으로 비례. 작은 PC에서 글자가 너무 작아지지 않게 하한을 둔다
+  // --vw: 스크롤바를 뺀 실제 폭(main.tsx에서 설정). 100vw는 스크롤바까지 포함해 글자가 옆으로 잘린다
+  --u: max(calc(var(--vw, 100vw) / 1920), 0.68px);
+  background: #f1f1ef;
+  color: $ink;
+  font-family: $kr;
+  overflow-x: clip;
+  --hdr: #{u(90.67)};
+
+  @include bp-tab {
+    --u: clamp(1px, calc(var(--vw, 100vw) / 768), 1.4px);
+    --hdr: #{u(64)};
+  }
+  @include bp-mo {
+    --u: clamp(0.82px, calc(var(--vw, 100vw) / 390), 1.6px);
+    --hdr: #{u(56)};
+  }
+}
+// 메뉴로 이동할 때 고정 헤더에 제목이 가리지 않게
+:where(.page) :where(section[id]) {
+  scroll-margin-top: var(--hdr);
+}
+
+// 기본값 초기화는 :where 로 감싸 우선순위 0 — 각 컴포넌트 스타일이 항상 이긴다
+:where(.page) :where(button) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+:where(.page) :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+:where(.page) :where(ul) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+:where(.page) :where(p, h1, h2, h3) {
+  margin: 0;
+}
+:where(.page) :where(img) {
+  display: block;
+}
+
+.pcOnly {
+  @include bp-tab {
+    display: none !important;
+  }
+}
+.tabletOnlyInline {
+  display: none !important;
+  @include bp-tab {
+    display: inline !important;
+  }
+}
+
+// ── 움직이는 그라데이션 (블러 원) ─────────────────────────
+.blob {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+  will-change: transform;
+  animation: drift 14s ease-in-out infinite;
+
+  // 원마다 속도·방향·시작점을 달리해 함께 흐르되 겹치지 않게
+  &:nth-child(2n) {
+    animation-name: drift2;
+    animation-duration: 17s;
+  }
+  &:nth-child(3n) {
+    animation-duration: 20s;
+    animation-direction: reverse;
+  }
+  &:nth-child(2) { animation-delay: -4s; }
+  &:nth-child(3) { animation-delay: -9s; }
+  &:nth-child(4) { animation-delay: -2s; }
+  &:nth-child(5) { animation-delay: -11s; }
+  &:nth-child(6) { animation-delay: -6s; }
+  &:nth-child(7) { animation-delay: -13s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  25% { transform: translate3d(22%, -14%, 0) scale(1.2) rotate(8deg); }
+  50% { transform: translate3d(8%, 18%, 0) scale(0.88) rotate(-4deg); }
+  75% { transform: translate3d(-20%, 6%, 0) scale(1.14) rotate(6deg); }
+}
+@keyframes drift2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  33% { transform: translate3d(-24%, 14%, 0) scale(1.18) rotate(-8deg); }
+  66% { transform: translate3d(16%, -18%, 0) scale(0.86) rotate(6deg); }
+}
+
+// ── Hero ────────────────────────────────────────────────
+.hero {
+  position: relative;
+  display: flex;
+  min-height: u(1030.67);
+  background: #0c0d10;
+  color: #fff;
+  overflow: hidden;
+
+  @include bp-tab {
+    flex-direction: column;
+    min-height: 0;
+  }
+}
+.heroFx {
+  position: absolute;
+  inset: 0;
+  z-index: 0; // 자체 쌓임 맥락: grain(::after)이 배경 안에만 머물고 글자·버튼 위로 올라오지 않게
+  overflow: hidden;
+
+  // 시안 FX의 grain 필터(fractalNoise 1.43, 흰 점 20%)를 타일 SVG로 재현
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.43' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='luminanceToAlpha'/%3E%3CfeComponentTransfer result='m'%3E%3CfeFuncA type='discrete' tableValues='0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0'/%3E%3C/feComponentTransfer%3E%3CfeFlood flood-color='%23fff' flood-opacity='.2'/%3E%3CfeComposite operator='in' in2='m'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 80px; // 240px 타일을 1/3로 줄여 입자를 더 잘게
+  }
+
+  .hb1 { @include blob(-213.33, 266.67, 853.33, 853.33, 0.2344, 0.2344); }
+  .hb2 { @include blob(800, 400, 853.33, 800, 0.2344, 0.25); }
+  .hb3 { @include blob(1013.33, -186.67, 613.33, 560, 0.2609, 0.2857); }
+  .hb4 { @include blob(306.67, 53.33, 453.33, 613.33, 0.2647, 0.1957); }
+  .hb5 { @include blob(746.67, 626.67, 400, 400, 0.3, 0.3); }
+  .hb6 { @include blob(1413.33, -213.33, 826.67, 746.67, 0.2581, 0.2857); }
+  .hb7 { @include blob(1506.67, 506.67, 853.33, 800, 0.2656, 0.2833); }
+
+  // 모바일 시안의 블롭 배치 (태블릿은 같은 배치를 768 폭으로 키움)
+  @include bp-tab {
+    .hb1 { @include blob(-268.8, 383.9, 768, 768, 0.1795, 0.1795); }
+    .hb2 { @include blob(307.2, 810.4, 729.6, 729.6, 0.1889, 0.1889); }
+    .hb3 { @include blob(422.4, -153.6, 460.8, 422.4, 0.2393, 0.2611); }
+    .hb4 { @include blob(153.6, 42.7, 422.4, 537.6, 0.1958, 0.1538); }
+    .hb5,
+    .hb6 {
+      display: none;
+    }
+    .hb7 { @include blob(230.4, 1535.6, 691.2, 537.6, 0.1994, 0.2564); }
+  }
+  @include bp-mo {
+    .hb1 { @include blob(-136.5, 194.94, 390, 390, 0.1795, 0.1795); }
+    .hb2 { @include blob(156, 411.54, 370.5, 370.5, 0.1889, 0.1889); }
+    .hb3 { @include blob(214.5, -78, 234, 214.5, 0.2393, 0.2611); }
+    .hb4 { @include blob(78, 21.66, 214.5, 273, 0.1958, 0.1538); }
+    .hb7 { @include blob(117, 779.76, 351, 273, 0.1994, 0.2564); }
+  }
+}
+
+.heroLeft {
+  position: relative;
+  flex: 0 0 60%;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--hdr); // 고정 헤더가 차지하던 자리
+}
+// 상단 고정 헤더. 항상 전체 폭이고, 스크롤하면 어두운 반투명 배경이 전체에 한 번에 스며든다
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: u(64);
+  width: 100%;
+  height: var(--hdr);
+  padding: 0 u(42.67);
+  color: #fff;
+  // 맨 위에선 오른쪽 CONTACT 줄을 가리지 않게 빈 영역은 클릭을 통과시킨다
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(12, 13, 16, 0.72);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+
+  @include bp-tab {
+    justify-content: space-between;
+    padding: 0 u(40);
+  }
+  @include bp-mo {
+    gap: u(16);
+    padding: 0 u(20);
+  }
+}
+.headerScrolled {
+  pointer-events: auto;
+
+  &::before {
+    opacity: 1;
+  }
+}
+// 시안의 헤더 아래 구분선(왼쪽 영역)은 히어로 쪽에 그린다
+.heroLeft::before {
+  content: '';
+  position: absolute;
+  top: var(--hdr);
+  left: 0;
+  right: 0;
+  border-top: u(1.333) solid $line-dark;
+
+  @include bp-tab {
+    border-top-width: 1px;
+  }
+}
+// 맨 위에선 오른쪽 CONTACT 줄의 인스타그램과 겹치므로 숨기고, 스크롤하면 헤더 오른쪽에 고정
+.header .headerInsta {
+  margin-left: auto;
+  color: #fff;
+  font-size: u(16);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s;
+
+  @include bp-tab {
+    font-size: u(12);
+  }
+  @include bp-mo {
+    font-size: u(11);
+  }
+}
+.headerScrolled .headerInsta {
+  opacity: 1;
+  visibility: visible;
+}
+.logo {
+  font-family: $serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: u(37.33);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+
+  @include bp-tab {
+    font-size: u(26);
+  }
+  @include bp-mo {
+    font-size: u(24);
+  }
+}
+// 시안 보라 그라데이션(#6C5BA6)을 어두운 배경에서 보이게 한 톤 밝힘
+.logoDot {
+  color: #8b78d9;
+}
+.nav {
+  display: flex;
+  gap: u(53.33);
+  font-family: $inter;
+  font-size: u(16);
+  white-space: nowrap;
+
+  a {
+    transition: opacity 0.2s;
+    &:hover {
+      opacity: 0.6;
+    }
+  }
+  @include bp-tab {
+    gap: u(24);
+    font-size: u(11);
+  }
+  @include bp-mo {
+    display: none;
+  }
+}
+.menuBtn {
+  display: none !important;
+  width: u(44);
+  height: u(44);
+  align-items: center;
+  justify-content: flex-end;
+
+  img {
+    width: u(24);
+    height: u(24);
+  }
+  @include bp-mo {
+    display: flex !important;
+  }
+}
+.heroIntro {
+  display: flex;
+  flex-direction: column;
+  gap: u(18.67);
+  padding: u(64) u(42.67);
+  border-bottom: u(1.333) solid $line-dark;
+
+  @include bp-tab {
+    gap: u(12);
+    padding: u(40);
+    border-bottom-width: 1px;
+  }
+  @include bp-mo {
+    padding: u(28) u(20);
+  }
+}
+.heroTitle {
+  font-weight: 700;
+  word-break: keep-all;
+  font-size: u(34.67);
+  line-height: 1.4;
+
+  @include bp-tab {
+    font-size: u(24);
+  }
+  @include bp-mo {
+    font-size: u(20);
+  }
+}
+.heroDesc {
+  max-width: u(760);
+  font-size: u(20);
+  line-height: 1.7;
+  color: #c4c8ce;
+  word-break: keep-all;
+  text-wrap: pretty; // 마지막 줄에 한 단어만 남는 줄내림 방지
+
+  @include bp-tab {
+    max-width: u(560);
+    font-size: u(15);
+  }
+  @include bp-mo {
+    max-width: none;
+    font-size: u(14);
+  }
+}
+.nowrap {
+  white-space: nowrap;
+}
+.heroName {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: u(74.67) u(42.67);
+
+  @include bp-tab {
+    padding: u(52) u(40);
+  }
+  @include bp-mo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: u(20);
+    padding: u(36) u(20);
+  }
+}
+.bigName {
+  font-family: $serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: u(261.33);
+  line-height: 0.86;
+
+  @include bp-tab {
+    font-size: u(150);
+  }
+  @include bp-mo {
+    font-size: u(104);
+    letter-spacing: -0.02em;
+  }
+}
+.role {
+  font-family: $inter;
+  font-weight: 500;
+  font-size: u(18.67);
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-align: right;
+  white-space: nowrap;
+
+  @include bp-tab {
+    font-size: u(14);
+  }
+  @include bp-mo {
+    font-size: u(12);
+    text-align: left;
+  }
+}
+
+// Hero 오른쪽: 통계
+.heroRight {
+  position: relative;
+  flex: 0 0 40%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(90deg, rgba(198, 204, 210, 0.16) 0%, rgba(198, 204, 210, 0.4) 30%, rgba(198, 204, 210, 0.76) 60%, rgba(198, 204, 210, 0.94) 100%);
+
+  // 빛나는 경계선
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: u(1.333);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.4) 40%, rgba(255, 255, 255, 0.25) 80%, rgba(255, 255, 255, 0) 100%);
+  }
+  @include bp-tab {
+    background: rgba(198, 204, 210, 0.84);
+    backdrop-filter: blur(24px);
+
+    &::before {
+      display: none;
+    }
+  }
+}
+.contactRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: u(90.67);
+  padding: 0 u(42.67);
+  border-bottom: u(1.333) solid $ink;
+  font-family: $inter;
+  font-size: u(16);
+
+  @include bp-tab {
+    height: u(60);
+    padding: 0 u(40);
+    border-bottom-width: 1px;
+    font-size: u(13);
+    color: $ink;
+  }
+  @include bp-mo {
+    height: u(52);
+    padding: 0 u(20);
+    font-size: u(12);
+  }
+}
+.insta {
+  display: inline-flex;
+  align-items: center;
+  gap: u(8);
+  color: $ink;
+  font-family: $inter;
+  white-space: nowrap;
+
+  img {
+    width: u(10.67);
+    height: u(10.67);
+  }
+  @include bp-tab {
+    gap: u(6);
+    img {
+      width: u(8);
+      height: u(8);
+    }
+  }
+}
+.stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: u(186.67);
+  padding: 0 u(42.67);
+  border-bottom: u(1.333) solid $ink;
+
+  @include bp-tab {
+    height: u(116);
+    padding: 0 u(40);
+    border-bottom-width: 1px;
+  }
+  @include bp-mo {
+    height: u(96);
+    padding: 0 u(20);
+  }
+}
+.statLabel {
+  font-weight: 500;
+  font-size: u(18.67);
+  color: #fff;
+
+  @include bp-tab {
+    font-size: u(16);
+    color: $ink;
+  }
+  @include bp-mo {
+    font-size: u(14);
+  }
+}
+.statSub {
+  margin-top: u(2.67);
+  font-family: $inter;
+  font-size: u(16);
+  color: #dbe0e8;
+
+  @include bp-tab {
+    margin-top: u(2);
+    font-size: u(13);
+    color: #4a5057;
+  }
+  @include bp-mo {
+    font-size: u(12);
+  }
+}
+.statNum {
+  display: flex;
+  align-items: flex-start;
+  gap: u(5.33);
+  font-family: $infant;
+  font-weight: 300;
+  font-size: u(117.33);
+  line-height: 0.75;
+  letter-spacing: -0.01em;
+  color: $ink;
+
+  span {
+    font-size: 0.59em;
+    line-height: 1;
+  }
+  @include bp-tab {
+    gap: u(4);
+    font-size: u(76);
+  }
+  @include bp-mo {
+    font-size: u(60);
+  }
+}
+.ctaWrap {
+  display: flex;
+  justify-content: center;
+  padding: u(58.67) u(42.67);
+
+  @include bp-tab {
+    padding: u(32) u(40);
+  }
+  @include bp-mo {
+    padding: u(28) u(20);
+  }
+}
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  width: u(320);
+  height: u(69.33);
+  background: $ink;
+  color: #fff;
+  font-weight: 700;
+  font-size: u(17.33);
+  transition: background 0.2s;
+
+  &:hover {
+    background: #2a2b30;
+  }
+  @include bp-tab {
+    justify-content: space-between;
+    width: 100%;
+    height: u(56);
+    padding: 0 u(24);
+    font-size: u(13);
+  }
+}
+.ctaArrow {
+  @include bp-tab {
+    font-size: u(16);
+  }
+}
+
+// ── Works ───────────────────────────────────────────────
+.works {
+  padding: u(106.67) u(106.67);
+  background: #f1f1ef;
+
+  @include bp-tab {
+    padding: u(64) u(40);
+  }
+  @include bp-mo {
+    padding: u(48) u(20);
+  }
+}
+.worksHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  @include bp-mo {
+    flex-direction: column;
+    gap: u(10);
+  }
+}
+.worksCount {
+  font-family: $inter;
+  font-weight: 700;
+  font-size: u(29.33);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+
+  em {
+    font-family: $infant;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 1.41em;
+    line-height: 1;
+  }
+  @include bp-tab {
+    font-size: u(20);
+  }
+  @include bp-mo {
+    font-size: u(17);
+  }
+}
+.worksFields {
+  font-size: u(17.33);
+  color: $mute;
+  white-space: nowrap;
+
+  @include bp-tab {
+    font-size: u(12);
+  }
+}
+.display {
+  // 자기 폭(cqi) 기준으로 글자 크기를 제한해, 어떤 화면 폭에서도 옆이 잘리지 않게 한다
+  container-type: inline-size;
+  margin-top: u(48);
+  font-family: $inter;
+  font-weight: 900;
+  font-size: u(340);
+  line-height: 0.74;
+  letter-spacing: -0.04em;
+  text-align: center;
+  white-space: nowrap;
+
+  // WORKS 글자 폭 = 3.45em → 100cqi / 3.45 ≈ 29cqi (여유 두고 28.5)
+  > span {
+    display: block;
+    font-size: min(1em, 28.5cqi);
+    // 시안처럼 글자 아랫부분을 잘라 낸다 (288 / 440 비율). em이라 글자가 줄면 같이 준다
+    height: 0.655em;
+    overflow: hidden;
+  }
+
+  @include bp-tab {
+    margin-top: u(32);
+    font-size: u(184);
+  }
+  @include bp-mo {
+    margin-top: u(24);
+    font-size: u(92.5);
+  }
+}
+.tabs {
+  // 탭 수와 상관없이 빈 칸이 안 남게: PC는 한 줄 균등, 태블릿은 4개씩 + 마지막 줄은 남은 탭이 나눠 채움
+  display: flex;
+  flex-wrap: wrap;
+  // 칸 사이 선: 소수 px면 일부 선이 사라져 1px 고정
+  gap: 1px;
+  margin-top: u(48);
+  padding: 1px;
+  background: $ink;
+
+  > * {
+    flex: 1 1 0;
+  }
+  @include bp-tab {
+    > * {
+      flex: 1 0 calc(25% - 1px);
+    }
+    gap: 1px;
+    margin-top: u(32);
+    padding: 1px;
+  }
+  // 모바일은 2개씩
+  @include bp-mo {
+    > * {
+      flex: 1 0 calc(50% - 1px);
+    }
+    margin-top: u(24);
+  }
+}
+.logoMarquee {
+  display: none;
+
+  @include bp-mo {
+    display: flex;
+    flex-direction: column;
+    margin: u(24) u(-20) 0; // 좌우 여백까지 꽉 채워 흐르게
+  }
+}
+.marqueeRow {
+  overflow: hidden;
+}
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+
+  // 칸·선 없이 로고만 흐르게
+  // 로고 크기는 그대로, 칸 폭만 줄여 로고 사이 간격을 좁힌다
+  > li {
+    flex: 0 0 auto;
+    width: u(116);
+    background: none;
+
+    img {
+      width: u(96);
+    }
+  }
+  // 검은 바탕이 이미지에 들어 있는 로고는 반전해 흰 바탕에 어울리게
+  > .logoDark img {
+    filter: invert(1) brightness(1.06); // 반전된 바탕(#f1f1f1)을 흰색으로
+    mix-blend-mode: multiply;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+.marqueeReverse .marqueeTrack {
+  animation-direction: reverse;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: u(8);
+  height: u(74.67);
+  background: #f1f1ef !important;
+  font-weight: 500;
+  font-size: u(16.67);
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+
+  span {
+    font-family: $infant;
+    font-size: u(20);
+    color: $mute;
+  }
+  &:hover {
+    background: #e4e4e1 !important;
+  }
+  @include bp-tab {
+    gap: u(6);
+    height: u(52);
+    font-size: u(13);
+    span {
+      font-size: u(15);
+    }
+  }
+  @include bp-mo {
+    height: u(46);
+  }
+}
+.tabOn {
+  background: $ink !important;
+  color: #fff;
+
+  span {
+    color: #9a9a9a;
+  }
+  &:hover {
+    background: $ink !important;
+  }
+}
+.catRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: u(48);
+
+  @include bp-tab {
+    margin-top: u(32);
+  }
+  @include bp-mo {
+    margin-top: u(24);
+  }
+}
+.catTitle {
+  font-weight: 700;
+  font-size: u(37.33);
+
+  @include bp-tab {
+    font-size: u(20);
+  }
+  @include bp-mo {
+    font-size: u(18);
+  }
+}
+.catCount {
+  display: none;
+  font-family: $inter;
+  font-size: u(13);
+  letter-spacing: 0.04em;
+  color: $mute;
+
+  @include bp-tab {
+    display: block;
+  }
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: u(69.33) u(32);
+  margin-top: u(48);
+
+  &:not(.gridAll) li:nth-child(n + 13) {
+    display: none;
+  }
+  @include bp-tab {
+    grid-template-columns: repeat(2, 1fr);
+    gap: u(44) u(24);
+    margin-top: u(32);
+
+    &:not(.gridAll) li:nth-child(n + 7) {
+      display: none;
+    }
+  }
+  @include bp-mo {
+    display: none;
+  }
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: u(18.67);
+  width: 100%;
+  text-align: left;
+
+  &:hover .cardImg img {
+    transform: scale(1.04);
+  }
+  @include bp-tab {
+    gap: u(12);
+  }
+}
+.cardImg {
+  display: block;
+  aspect-ratio: 546.67 / 683;
+  overflow: hidden;
+  background: #e2e2df;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+.cardText {
+  display: flex;
+  flex-direction: column;
+  gap: u(8);
+
+  @include bp-tab {
+    gap: u(6);
+  }
+}
+.cardTitle {
+  font-weight: 500;
+  word-break: keep-all;
+  font-size: u(22.67);
+  line-height: 1.35;
+
+  @include bp-tab {
+    font-size: u(15);
+  }
+  @include bp-mo {
+    font-size: u(17);
+    line-height: 1.45;
+  }
+}
+.cardTags {
+  font-size: u(17.33);
+  color: #5b6b7d;
+  white-space: pre-wrap;
+
+  @include bp-tab {
+    font-size: u(13);
+  }
+}
+.moreWrap {
+  display: flex;
+  justify-content: center;
+  margin-top: u(48);
+
+  @include bp-tab {
+    margin-top: u(32);
+  }
+  @include bp-mo {
+    display: none;
+  }
+}
+.tabletOnly {
+  display: none;
+  @include bp-tab {
+    display: flex;
+  }
+  @include bp-mo {
+    display: none;
+  }
+}
+.more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: u(346.67);
+  height: u(69.33);
+  background: $ink !important;
+  color: #fff !important;
+  font-weight: 700;
+  font-size: u(17.33);
+
+  em {
+    margin-left: 0.5em;
+    font-family: $infant;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 1.38em;
+  }
+  @include bp-tab {
+    width: u(260);
+    height: u(52);
+    font-size: u(13);
+  }
+}
+
+// 모바일 갤러리
+.gallery {
+  display: none;
+
+  @include bp-mo {
+    display: flex;
+    flex-direction: column;
+    gap: u(14);
+    margin-top: u(24);
+  }
+}
+.preview {
+  position: relative;
+  aspect-ratio: 350 / 252;
+  overflow: hidden;
+  background: #e2e2df;
+
+  > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+.swipe {
+  position: absolute;
+  top: 50%;
+  right: u(10);
+  display: grid;
+  place-items: center;
+  width: u(40);
+  height: u(40);
+  border-radius: 50%;
+  background: rgba(14, 14, 14, 0.62);
+  backdrop-filter: blur(6px);
+  transform: translateY(-50%);
+  transition: background-color 0.2s, opacity 0.2s;
+
+  // 화살표 (기본: 오른쪽 ›)
+  &::before {
+    content: '';
+    width: u(10);
+    height: u(10);
+    margin-right: u(3);
+    border-top: 2px solid #fff;
+    border-right: 2px solid #fff;
+    transform: rotate(45deg);
+  }
+  &:hover:not(:disabled) {
+    background: $ink;
+  }
+  &:disabled {
+    opacity: 0.25;
+    cursor: default;
+  }
+}
+.swipePrev {
+  right: auto;
+  left: u(10);
+
+  &::before {
+    margin: 0 0 0 u(3);
+    transform: rotate(-135deg);
+  }
+}
+.count {
+  position: absolute;
+  right: u(10);
+  bottom: u(10);
+  padding: u(4) u(10);
+  background: $ink;
+  color: #fff;
+  font-family: $infant;
+  font-weight: 500;
+  font-size: u(15);
+}
+.detailBtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: u(52);
+  padding: 0 u(20) !important;
+  background: $ink !important;
+  color: #fff !important;
+  font-weight: 700;
+  font-size: u(13);
+}
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: u(8);
+}
+.thumb {
+  position: relative;
+  height: u(59);
+  overflow: hidden;
+  background: #d9d9d6 !important;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+.thumbOn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid $ink;
+}
+.thumbMore {
+  background: $ink !important;
+
+  img {
+    opacity: 0.35;
+  }
+  span {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: $infant;
+    font-weight: 500;
+    font-size: u(20);
+    color: #fff;
+  }
+}
+
+// ── Skill & Tools ───────────────────────────────────────
+.skills {
+  display: flex;
+  background: $ink;
+
+  @include bp-tab {
+    flex-direction: column;
+  }
+}
+.skillLeft {
+  position: relative;
+  flex: 0 0 40%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: u(80);
+  padding: u(85.33) u(64);
+  overflow: hidden;
+  background: #c6ccd2;
+  color: $ink;
+
+  > *:not(.skillFx) {
+    position: relative;
+  }
+  @include bp-tab {
+    min-height: u(516);
+    padding: u(64) u(40);
+  }
+  @include bp-mo {
+    min-height: u(378);
+    padding: u(44) u(20);
+  }
+}
+.skillFx {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+
+  .sb1 { @include blob(368, 433.33, 746.67, 693.33, 0.2321, 0.25); }
+  .sb2 { @include blob(-213.33, -186.67, 693.33, 613.33, 0.2308, 0.2609); }
+  .sb3 { @include blob(74.67, 238.67, 1093.33, 400, 0.2317, 0.6333); }
+  .sg1 { @include blob(-400, 433.33, 746.67, 693.33, 0.2321, 0.25); }
+  .sg2 { @include blob(53.33, 593.33, 826.67, 613.33, 0.2581, 0.3478); }
+  .sg3 { @include blob(-693.33, 238.67, 1093.33, 400, 0.2317, 0.6333); }
+
+  // 태블릿·모바일: 블롭을 위쪽 밝은 면 폭(768 / 390)에 맞춰 배치
+  @include bp-tab {
+    .sb1 { @include blob(368, 120, 746.67, 693.33, 0.2321, 0.25); }
+    .sb3 { @include blob(74.67, 60, 1093.33, 400, 0.2317, 0.6333); }
+    .sg1 { @include blob(345.6, -345.6, 691.2, 614.4, 0.2321, 0.25); }
+    .sg2 { @include blob(153.6, 76.8, 844.8, 460.8, 0.2581, 0.3478); }
+    .sg3 {
+      display: none;
+    }
+  }
+  @include bp-mo {
+    .sb1 { @include blob(187, 61, 379, 352, 0.2321, 0.25); }
+    .sb2 { @include blob(-108, -95, 352, 312, 0.2308, 0.2609); }
+    .sb3 { @include blob(38, 30, 555, 203, 0.2317, 0.6333); }
+    .sg1 { @include blob(175.5, -175.5, 351, 312, 0.2321, 0.25); }
+    .sg2 { @include blob(78, 39, 429, 234, 0.2581, 0.3478); }
+  }
+}
+.skillTitle {
+  font-family: $serif;
+  font-weight: 300;
+  font-size: u(170.67);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+
+  @include bp-tab {
+    font-size: u(104);
+  }
+  @include bp-mo {
+    font-size: u(72);
+  }
+}
+.skillIntro {
+  display: flex;
+  flex-direction: column;
+  gap: u(18.67);
+
+  @include bp-tab {
+    gap: u(12);
+  }
+}
+.skillLead {
+  font-weight: 700;
+  font-size: u(29.33);
+  line-height: 1.5;
+
+  @include bp-tab {
+    font-size: u(20);
+  }
+  @include bp-mo {
+    font-size: u(17);
+  }
+}
+.skillDesc {
+  max-width: u(560);
+  font-size: u(18.67);
+  line-height: 1.75;
+  color: #3d4349;
+  word-break: keep-all;
+
+  @include bp-tab {
+    max-width: u(420);
+    font-size: u(14);
+  }
+  @include bp-mo {
+    max-width: none;
+    font-size: u(13);
+  }
+}
+.skillRight {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  color: #fff;
+
+  > *:not(.skillFx) {
+    position: relative;
+  }
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-right: u(1.333) solid $line-grid;
+  border-bottom: u(1.333) solid $line-grid;
+
+  @include bp-tab {
+    border-width: 0 1px 1px 0;
+  }
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: u(314.67);
+  padding: u(42.67) u(48);
+  border-left: u(1.333) solid $line-grid;
+  border-top: u(1.333) solid $line-grid;
+
+  @include bp-tab {
+    height: u(216);
+    padding: u(28) u(32);
+    border-width: 1px 0 0 1px;
+  }
+  @include bp-mo {
+    height: u(188);
+    padding: u(20) u(18);
+  }
+}
+.stepTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  img {
+    width: u(48);
+    height: u(48);
+  }
+  span {
+    font-family: $serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: u(34.67);
+    line-height: 1;
+    color: #dbdee5;
+  }
+  @include bp-tab {
+    img {
+      width: u(30);
+      height: u(30);
+    }
+    span {
+      font-size: u(22);
+    }
+  }
+  @include bp-mo {
+    span {
+      font-size: u(20);
+    }
+  }
+}
+.stepTitle {
+  font-weight: 500;
+  font-size: u(34.67);
+
+  @include bp-tab {
+    font-size: u(20);
+  }
+  @include bp-mo {
+    font-size: u(15);
+  }
+}
+.stepDesc {
+  margin-top: u(10.67);
+  font-size: u(17.33);
+  color: #dbdee5;
+  word-break: keep-all;
+
+  @include bp-tab {
+    margin-top: u(6);
+    font-size: u(13);
+  }
+  @include bp-mo {
+    font-size: u(12);
+    line-height: 1.5;
+  }
+}
+.tools {
+  display: flex;
+  flex-direction: column;
+  gap: u(21.33);
+  padding: u(42.67) u(53.33);
+
+  @include bp-tab {
+    gap: u(14);
+    padding: u(28) u(40);
+  }
+  @include bp-mo {
+    padding: u(28) u(20);
+  }
+}
+.toolsLabel {
+  font-family: $inter;
+  font-size: u(16);
+
+  @include bp-tab {
+    font-size: u(12);
+  }
+}
+.toolGrid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  border-right: u(1.333) solid $line-grid;
+  border-bottom: u(1.333) solid $line-grid;
+
+  @include bp-tab {
+    grid-template-columns: repeat(6, 1fr);
+    border-width: 0 1px 1px 0;
+  }
+  @include bp-mo {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+.tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: u(10.67);
+  height: u(114.67);
+  border-left: u(1.333) solid $line-grid;
+  border-top: u(1.333) solid $line-grid;
+  font-family: $inter;
+  font-size: u(13.33);
+  color: #dbdee5;
+  white-space: nowrap;
+
+  @include bp-tab {
+    gap: u(8);
+    height: u(86);
+    border-width: 1px 0 0 1px;
+    font-size: u(10);
+  }
+}
+.mobileOnlyCell {
+  display: none;
+  @include bp-mo {
+    display: flex;
+  }
+}
+.toolIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: u(48);
+  height: u(48);
+  border-radius: u(12);
+  background: #fff;
+  overflow: hidden;
+
+  img {
+    width: u(34.67);
+    height: u(34.67);
+    object-fit: contain;
+  }
+  @include bp-tab {
+    width: u(36);
+    height: u(36);
+    border-radius: u(9);
+
+    img {
+      width: u(26);
+      height: u(26);
+    }
+  }
+}
+
+// ── Career ──────────────────────────────────────────────
+.career {
+  padding: u(85.33) u(106.67);
+  background: #e6e6e3;
+
+  @include bp-tab {
+    padding: u(56) u(40);
+  }
+  @include bp-mo {
+    padding: u(44) u(20);
+  }
+}
+.careerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: u(53.33);
+  border-bottom: u(1.333) solid $ink;
+  font-family: $inter;
+  font-size: u(16);
+
+  @include bp-tab {
+    padding-bottom: u(36);
+    border-bottom-width: 1px;
+    font-size: u(12);
+  }
+  @include bp-mo {
+    padding-bottom: u(28);
+  }
+}
+.mark {
+  width: u(16);
+  height: u(16);
+  background: $ink;
+
+  @include bp-tab {
+    width: u(12);
+    height: u(12);
+  }
+}
+.headSince {
+  font-family: $infant; // 히어로 숫자와 같은 숫자 폰트
+  font-size: u(24);
+
+  @include bp-tab {
+    font-size: u(16);
+  }
+  @include bp-mo {
+    font-size: u(14);
+  }
+}
+.headAbout {
+  @include bp-mo {
+    display: none;
+  }
+}
+.careerBody {
+  display: flex;
+  justify-content: space-between;
+  margin-top: u(53.33);
+
+  @include bp-tab {
+    flex-direction: column;
+    gap: u(36);
+    margin-top: u(36);
+  }
+  @include bp-mo {
+    gap: u(28);
+    margin-top: u(28);
+  }
+}
+.careerLeft {
+  flex: 0 0 48.4%;
+}
+.careerTitle {
+  font-family: $inter;
+  font-weight: 500;
+  font-size: u(234.67);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+
+  @include bp-tab {
+    font-size: u(150);
+  }
+  @include bp-mo {
+    font-size: u(100);
+  }
+}
+.profile {
+  display: flex;
+  flex-direction: column;
+  gap: u(18.67);
+  margin-top: u(42.67);
+
+  @include bp-tab {
+    gap: u(14);
+    margin-top: u(36);
+  }
+  @include bp-mo {
+    margin-top: u(28);
+  }
+}
+.profileName {
+  font-weight: 700;
+  font-size: u(40);
+  letter-spacing: -0.01em;
+
+  em {
+    margin-left: u(18.67 - 10);
+    font-family: $serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: u(32);
+    letter-spacing: 0;
+    color: $mute;
+  }
+  @include bp-tab {
+    font-size: u(28);
+    em {
+      margin-left: u(6);
+      font-size: u(24);
+    }
+  }
+  @include bp-mo {
+    font-size: u(24);
+    em {
+      font-size: u(22);
+    }
+  }
+}
+.profileRole {
+  font-family: $inter;
+  font-weight: 500;
+  font-size: u(21.33);
+
+  @include bp-tab {
+    font-size: u(15);
+  }
+  @include bp-mo {
+    font-size: u(14);
+  }
+}
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: u(10.67);
+
+  @include bp-tab {
+    gap: u(8);
+  }
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: u(8) u(18.67);
+  border: u(1.333) solid #8e8e89;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: u(17.33);
+  white-space: nowrap;
+
+  @include bp-tab {
+    padding: u(5) u(14);
+    border-width: 1px;
+    font-size: u(12);
+  }
+}
+.careerList {
+  flex: 0 0 48.4%;
+  border-top: u(1.333) solid $ink !important;
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: u(22.67) 0;
+    border-bottom: u(1.333) solid #bdbdb9;
+    font-size: u(21.33);
+  }
+  @include bp-tab {
+    border-top-width: 1px !important;
+
+    li {
+      height: u(52);
+      padding: 0;
+      border-bottom-width: 1px;
+      font-size: u(14);
+    }
+  }
+}
+.current {
+  font-weight: 700;
+}
+.period {
+  font-family: $infant; // 히어로 숫자와 같은 숫자 폰트
+  font-weight: 400;
+  font-size: u(21.33);
+  color: $mute;
+
+  @include bp-tab {
+    font-size: u(15);
+  }
+}
+.yearsNum {
+  font-family: $infant;
+  font-size: 1.25em;
+}
+
+// ── With Team ───────────────────────────────────────────
+.team {
+  padding: 0 u(106.67) u(37.33);
+  background: #e6e6e3;
+
+  @include bp-tab {
+    padding: 0 u(40) u(48);
+  }
+  @include bp-mo {
+    padding: 0 u(20) u(40);
+  }
+}
+.teamInner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: u(48) 0;
+  border-top: u(1.333) solid #bdbdb9;
+
+  @include bp-tab {
+    flex-direction: column;
+    gap: u(14);
+    padding: u(32) 0 0;
+    border-top-width: 1px;
+  }
+}
+.teamLabel {
+  flex: 0 0 15.6%;
+  font-family: $inter;
+  font-size: u(16);
+  color: $mute;
+
+  @include bp-tab {
+    font-size: u(12);
+  }
+}
+.teamMid {
+  flex: 0 0 35.9%;
+  display: flex;
+  flex-direction: column;
+  gap: u(10.67);
+
+  @include bp-tab {
+    gap: u(14);
+  }
+}
+.teamName {
+  display: flex;
+  align-items: center;
+  gap: u(16);
+
+  strong {
+    font-size: u(26.67);
+  }
+  .pill {
+    font-family: $inter;
+  }
+  @include bp-tab {
+    gap: u(12);
+    strong {
+      font-size: u(20);
+    }
+  }
+}
+.teamSince {
+  font-family: $inter;
+  font-size: u(16);
+  color: $mute;
+
+  @include bp-tab {
+    font-size: u(12);
+  }
+}
+.teamDesc {
+  font-size: u(17.33);
+  line-height: 1.7;
+  color: $mute;
+  word-break: keep-all;
+
+  @include bp-tab {
+    font-size: u(13);
+  }
+}
+.teamRight {
+  flex: 0 0 48.4%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: u(18.67);
+
+  // 태블릿 이하는 세로로 쌓이므로 칸 전체 폭을 쓰고, 버튼도 꽉 채운다
+  @include bp-tab {
+    align-self: stretch;
+    align-items: stretch;
+    gap: u(14);
+  }
+}
+.devBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: u(64);
+  padding: 0 u(32);
+  background: $ink;
+  color: #fff !important;
+  font-weight: 700;
+  font-size: u(17.33);
+  transition: background 0.2s;
+
+  &:hover {
+    background: #2a2b30;
+  }
+  @include bp-tab {
+    height: u(52);
+    padding: 0 u(24);
+    font-size: u(13);
+  }
+}
+.process {
+  font-size: u(16);
+  color: $mute;
+  white-space: nowrap;
+
+  span {
+    margin-left: 1.2em;
+  }
+  @include bp-tab {
+    font-size: u(12);
+  }
+  @include bp-mo {
+    white-space: normal;
+  }
+}
+
+// ── Brands ──────────────────────────────────────────────
+.brands {
+  padding: u(106.67) u(106.67) u(240);
+  background: #fff;
+
+  @include bp-tab {
+    padding: u(72) u(40) u(128);
+  }
+  @include bp-mo {
+    padding: u(56) u(20) u(96);
+  }
+}
+.brandsTitle {
+  font-family: $inter;
+  font-weight: 500;
+  font-size: u(160);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+
+  @include bp-tab {
+    font-size: u(96);
+  }
+  @include bp-mo {
+    font-size: u(68);
+  }
+}
+.logoGrid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 1px;
+  margin-top: u(42.67);
+  padding: 1px !important;
+  background: #bdbdb9;
+
+  @include bp-tab {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    margin-top: u(32);
+    padding: 1px !important;
+  }
+  // 모바일은 아래 슬라이드(.logoMarquee)로 대신 보여 준다 (스크린리더용으로 목록은 남김)
+  @include bp-mo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+.logoMarquee {
+  display: none;
+
+  @include bp-mo {
+    display: flex;
+    flex-direction: column;
+    margin: u(24) u(-20) 0; // 좌우 여백까지 꽉 채워 흐르게
+  }
+}
+.marqueeRow {
+  overflow: hidden;
+}
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+
+  // 칸·선 없이 로고만 흐르게
+  // 로고 크기는 그대로, 칸 폭만 줄여 로고 사이 간격을 좁힌다
+  > li {
+    flex: 0 0 auto;
+    width: u(116);
+    background: none;
+
+    img {
+      width: u(96);
+    }
+  }
+  // 검은 바탕이 이미지에 들어 있는 로고는 반전해 흰 바탕에 어울리게
+  > .logoDark img {
+    filter: invert(1) brightness(1.06); // 반전된 바탕(#f1f1f1)을 흰색으로
+    mix-blend-mode: multiply;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+.marqueeReverse .marqueeTrack {
+  animation-direction: reverse;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.logo_ {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: u(128);
+  background: #fff;
+
+  img {
+    width: 80%;
+    aspect-ratio: 636 / 384;
+    object-fit: cover;
+  }
+  @include bp-tab {
+    height: u(96);
+    img {
+      width: 74.5%;
+    }
+  }
+  @include bp-mo {
+    height: u(84);
+    img {
+      width: 64.1%;
+    }
+  }
+}
+.logoDark {
+  background: $ink;
+}
+
+// ── Footer ──────────────────────────────────────────────
+.footer {
+  background: #fff;
+  overflow: hidden;
+}
+.footTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: u(96) u(106.67) u(74.67);
+
+  @include bp-tab {
+    flex-direction: column;
+    gap: u(24);
+    padding: u(64) u(40);
+  }
+  @include bp-mo {
+    gap: u(20);
+    padding: u(48) u(20);
+  }
+}
+.footTitle {
+  font-weight: 700;
+  font-size: u(29.33);
+  line-height: 1.3;
+
+  @include bp-tab {
+    font-size: u(22);
+  }
+  @include bp-mo {
+    font-size: u(20);
+  }
+}
+.footContact {
+  display: flex;
+  flex-direction: column;
+  gap: u(10.67);
+  font-family: $inter;
+
+  @include bp-tab {
+    gap: u(8);
+  }
+}
+.footMail {
+  font-weight: 700;
+  font-size: u(42.67);
+  letter-spacing: -0.03em;
+
+  @include bp-tab {
+    font-size: u(30);
+  }
+  @include bp-mo {
+    font-size: u(24);
+  }
+}
+.footTel {
+  font-size: u(17.33);
+  color: $mute !important;
+
+  @include bp-tab {
+    font-size: u(12);
+  }
+}
+// KakaoContact(Pill) 기본 모양을 시안 버튼으로 덮는다
+.footer .kakaoBtn,
+.menu .menuKakao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: u(10.67);
+  min-height: 0;
+  padding: 0 u(37.33);
+  border: 0;
+  border-radius: 0;
+  background: $ink;
+  color: #fff;
+  font-family: $kr;
+  font-weight: 700;
+  white-space: pre;
+  box-shadow: none;
+
+  > span {
+    display: inline-flex;
+    align-items: center;
+    gap: inherit;
+    font: inherit;
+    color: inherit;
+  }
+  img {
+    width: u(10.67);
+    height: u(10.67);
+  }
+}
+.footer .kakaoBtn {
+  width: u(426.67);
+  height: u(69.33);
+  font-size: u(17.33);
+
+  @include bp-tab {
+    width: u(320);
+    height: u(52);
+    font-size: u(13);
+    img {
+      width: u(8);
+      height: u(8);
+    }
+  }
+  @include bp-mo {
+    width: 100%;
+  }
+}
+.footDisplay {
+  container-type: inline-size;
+  padding-left: u(96);
+  font-family: $inter;
+  font-weight: 900;
+  font-size: u(386.67);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+
+  // CONTACT 글자 폭 = 4.79em → 100cqi / 4.79 ≈ 20.9cqi (여유 두고 20.3). 아래는 시안처럼 잘라 낸다
+  > span {
+    display: block;
+    font-size: min(1em, 20.3cqi);
+    height: 0.8em;
+    overflow: hidden;
+  }
+
+  @include bp-tab {
+    padding-left: u(32);
+    font-size: u(156);
+  }
+  @include bp-mo {
+    padding-left: u(16);
+    font-size: u(79);
+  }
+}
+.footerCompact {
+  padding-top: u(240);
+
+  .footDisplay {
+    font-size: u(122);
+  }
+  @include bp-tab {
+    padding-top: u(64);
+
+    .footDisplay {
+      font-size: u(88);
+    }
+  }
+  @include bp-mo {
+    padding-top: u(32);
+
+    .footDisplay {
+      font-size: u(56);
+    }
+  }
+}
+.footBar {
+  display: flex;
+  justify-content: space-between;
+  padding: u(24) u(106.67);
+  background: $ink;
+  color: #9a9a9a;
+  font-family: $inter;
+  font-size: u(14.67);
+
+  @include bp-tab {
+    padding: u(16) u(40);
+    font-size: u(11);
+  }
+  @include bp-mo {
+    flex-direction: column;
+    gap: u(4);
+    padding: u(16) u(20);
+  }
+}
+
+// ── 모바일 전체 메뉴 ─────────────────────────────────────
+.menu {
+  // 메뉴는 시안(390×844) 한 화면에 맞춘다: 폭 기준 비율과 높이 기준 비율 중 작은 값. 아주 낮은 화면만 스크롤
+  --u: max(0.7px, min(clamp(0.82px, calc(var(--vw, 100vw) / 390), 1.6px), calc(100dvh / 844)));
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+  background: #0c0d10;
+  color: #fff;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+
+  > * {
+    position: relative;
+  }
+}
+.menuOpen {
+  opacity: 1;
+  visibility: visible;
+}
+.menuBg {
+  position: absolute !important;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.menuHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: u(56);
+  padding: 0 u(20);
+
+  .menuBtn {
+    display: flex !important;
+  }
+}
+.menuNav {
+  display: flex;
+  flex-direction: column;
+  padding: 0 u(20) u(20); // 첫 줄 선이 닫힌 상태의 헤더 선과 같은 높이
+
+  a {
+    display: flex;
+    align-items: center;
+    height: u(84);
+    border-top: 1px solid $line-dark;
+
+    &:last-child {
+      border-bottom: 1px solid $line-dark;
+    }
+  }
+}
+.menuNum {
+  align-self: center;
+  margin-top: u(24);
+  width: u(32);
+  font-family: $infant;
+  font-weight: 500;
+  font-size: u(15);
+  color: #c4c8ce;
+}
+.menuLabel {
+  flex: 1;
+  font-family: $serif;
+  font-weight: 300;
+  font-size: u(46);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.menuLabelItalic {
+  font-style: italic;
+}
+.menuArrow {
+  font-family: $inter;
+  font-size: u(18);
+  color: rgba(255, 255, 255, 0.45);
+
+  a:first-child & {
+    color: #fff;
+  }
+}
+.menuFoot {
+  display: flex;
+  flex-direction: column;
+  gap: u(18);
+  padding: u(28) u(20);
+}
+.menuInfo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.menuMail {
+  font-family: $inter;
+  font-weight: 500;
+  font-size: u(15);
+}
+.menuRole {
+  margin-top: u(4);
+  font-family: $inter;
+  font-size: u(10);
+  letter-spacing: 0.06em;
+  color: #c4c8ce;
+}
+.instaLight {
+  color: #fff;
+  font-size: u(12);
+}
+.menuCta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: u(56);
+  padding: 0 u(24);
+  background: #fff;
+  color: $ink !important;
+  font-weight: 700;
+  font-size: u(13);
+}
+.menu .menuKakao {
+  width: 100%;
+  height: u(56);
+  margin-top: u(-8);
+  gap: u(8);
+  background: #1c1d21;
+  font-size: u(13);
+
+  img {
+    width: u(8);
+    height: u(8);
+  }
+}
+
+// 맨 위 '프로젝트 문의' 버튼 (a → button)
+.contactBtn {
+  border: 0;
+  font-family: $kr;
+  cursor: pointer;
+}

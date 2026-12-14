@@ -113,7 +113,8 @@ const totalWorks = works.reduce((n, p) => n + p.items.length, 0)
 const coversOf = (p: ProjectInfo) => uniq([p.image, ...p.thumbs, ...p.items.flatMap((it) => (it.pages ? [it.pages[0]] : []))])
 const toImages = (srcs: string[], caption: string): LightboxImage[] => srcs.map((src, i) => ({ src, alt: `${caption} ${i + 1}`, caption }))
 
-const sites = WEBSITES
+// old/ 폴더에서 열리므로 한 단계 위 (./sites/a/ → ../sites/a/)
+const sites = WEBSITES.map((w) => ({ ...w, href: `.${w.href}` }))
 const featured = sites.find((w) => w.featured) ?? sites[0]
 const restSites = sites.filter((w) => w !== featured)
 
@@ -613,7 +614,7 @@ function About() {
                   <span>10년+</span>
                 </div>
                 <p>프론트엔드(React) · 백엔드 개발 · 환경 셋팅</p>
-                <a href="./gongjiyeon/" target="_blank" rel="noopener noreferrer" className={s.devBtn}>
+                <a href="../gongjiyeon/" target="_blank" rel="noopener noreferrer" className={s.devBtn}>
                   개발자 포트폴리오 보기 ↗
                 </a>
               </Reveal>

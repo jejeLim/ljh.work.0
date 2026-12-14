@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Lock icon" clip-path="url(#clip0_0_4)">
+<path id="Vector" d="M32 64C49.6731 64 64 49.6731 64 32C64 14.3269 49.6731 0 32 0C14.3269 0 0 14.3269 0 32C0 49.6731 14.3269 64 32 64Z" fill="#E6EEF8"/>
+<path id="Vector_2" d="M25 29H39C41.2091 29 43 30.7909 43 33V42C43 44.2091 41.2091 46 39 46H25C22.7909 46 21 44.2091 21 42V33C21 30.7909 22.7909 29 25 29Z" stroke-width="2.4" stroke="#1F5AA6"/>
+<path id="Vector_3" d="M25.5 29V25C25.5 23.2761 26.1848 21.6228 27.4038 20.4038C28.6228 19.1848 30.2761 18.5 32 18.5C33.7239 18.5 35.3772 19.1848 36.5962 20.4038C37.8152 21.6228 38.5 23.2761 38.5 25V29" stroke-width="2.4" stroke-linecap="round" stroke="#1F5AA6"/>
+<path id="Vector_4" d="M32 39.5C33.1046 39.5 34 38.6046 34 37.5C34 36.3954 33.1046 35.5 32 35.5C30.8954 35.5 30 36.3954 30 37.5C30 38.6046 30.8954 39.5 32 39.5Z" fill="#1F5AA6"/>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="64" height="64" fill="white"/>
+</clipPath>
+</defs>
+</svg>

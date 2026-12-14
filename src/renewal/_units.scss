@@ -1,0 +1,18 @@
+// 리뉴얼 공통: 비례 단위 u(), 구간 mixin (메인·상세 페이지 공용)
+
+@function u($n) {
+  @return calc(var(--u) * #{$n});
+}
+
+// 1200px 미만: 태블릿 시안 / 768px 미만: 모바일 시안
+@mixin bp-tab {
+  @media (max-width: 1199px) {
+    @content;
+  }
+}
+@mixin bp-mo {
+  @media (max-width: 767px) {
+    @content;
+  }
+}
+
