@@ -1,6 +1,6 @@
 // 작업 상세 페이지 공통 틀 (Figma: Detail — web/01 아이엔소프트, PC 1920 기준 반응형)
 // 작업마다 renewal/works/<분야>/<작업>/ 폴더를 만들고, main.tsx에서 데이터만 넘겨 renderDetail을 부른다.
-import { StrictMode, type CSSProperties, type ReactNode } from 'react'
+import { Fragment, StrictMode, type CSSProperties, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@/styles/global.scss'
 import { WORK_TABS } from '../data'
@@ -71,6 +71,8 @@ export type DetailSection =
     }
   /** 화면 폭 꽉 찬 목업 사진. 한 줄에 1~2장, 모바일에서는 한 장씩 */
   | { kind: 'mock'; rows: string[][]; tone?: string; secure?: boolean }
+  /** 작업 고유의 섹션 (예: web/12 과정 단계) — 작업 폴더에서 직접 그린다 */
+  | { kind: 'custom'; node: ReactNode }
 
 // 작업별 이미지: src/assets/renewal/detail/<폴더>/<이름>.jpg|png
 const detailFiles = import.meta.glob<string>('../../assets/renewal/detail/*/*.{jpg,png}', { eager: true, import: 'default' })
@@ -98,6 +100,9 @@ const TOOL_NAME: Record<string, string> = {
   typescript: 'TypeScript',
   nextjs: 'Next.js',
   scss: 'SCSS',
+  notion: 'Notion',
+  claude: 'Claude',
+  chatgpt: 'ChatGPT',
 }
 export const toolIcons = (...ids: string[]) =>
   ids.map((id) => ({
@@ -226,7 +231,9 @@ function ProjectDetail({ d }: { d: DetailData }) {
         )}
 
         {d.sections.map((sec, i) =>
-          sec.kind === 'mock' ? (
+          sec.kind === 'custom' ? (
+            <Fragment key={i}>{sec.node}</Fragment>
+          ) : sec.kind === 'mock' ? (
             <section key={i} className={s.mockups} style={{ background: sec.tone }} aria-label="디바이스 목업">
               <Secure on={sec.secure} notice={d.notice}>
                 {sec.rows.map((row) => (

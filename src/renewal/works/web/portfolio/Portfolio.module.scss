@@ -1,0 +1,632 @@
+// web/12 포트폴리오 리뉴얼 — 00~08 과정 단계 (Figma: Detail — web/12, PC 1920)
+// u(n)은 상세 공통과 같은 비례 단위. 태블릿·모바일은 한 줄로 쌓는다.
+@use '../../../units' as *;
+
+$ink: #0e0e0e;
+$body: #4a4a45;
+$mute: #8a8a85;
+$point: #6c5ba6;
+$serif: 'Cormorant Garamond', 'Pretendard Variable', serif;
+$inter: 'Inter', 'Pretendard Variable', system-ui, sans-serif;
+
+// ── 단계 공통 ───────────────────────────────────────────
+.step {
+  padding: u(120) u(80);
+  background: #fff;
+  border-top: 1px solid rgba($ink, 0.08);
+
+  @include bp-tab {
+    padding: u(72) u(40);
+  }
+  @include bp-mo {
+    padding: u(56) u(20);
+  }
+
+  // 캔버스 이미지가 있는 단계는 이미지가 아래 끝까지 붙는다
+  &:has(> .canvas) {
+    padding-bottom: 0;
+  }
+}
+.gray {
+  background: #f1f1ef;
+}
+.dark {
+  background: #0e0e10;
+  border-top: 0;
+  --ink: #fff;
+  --text: #d8d8dc;
+  --sub: #a0a0a8;
+  --point: #a99be0;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: u(880) u(880);
+  justify-content: space-between;
+  margin-bottom: u(120);
+
+  @include bp-tab {
+    grid-template-columns: 1fr;
+    gap: u(28);
+    margin-bottom: u(48);
+  }
+  @include bp-mo {
+    margin-bottom: u(36);
+  }
+}
+.num {
+  font-family: $serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: u(72);
+  line-height: 1;
+  color: var(--point, #{$point});
+
+  @include bp-tab {
+    font-size: u(48);
+  }
+  @include bp-mo {
+    font-size: u(40);
+  }
+}
+.title {
+  margin-top: u(18);
+  font-family: $serif;
+  font-weight: 300;
+  font-size: u(96);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--ink, #{$ink});
+
+  @include bp-tab {
+    margin-top: u(10);
+    font-size: u(64);
+  }
+  @include bp-mo {
+    font-size: u(48);
+  }
+}
+.sub {
+  margin-top: u(29);
+  padding-left: u(4);
+  font-weight: 700;
+  font-size: u(28);
+  letter-spacing: -0.02em;
+  color: var(--ink, #{$ink});
+
+  @include bp-tab {
+    margin-top: u(16);
+    font-size: u(20);
+  }
+  @include bp-mo {
+    font-size: u(18);
+  }
+}
+.headBody {
+  padding-top: u(8);
+}
+.text {
+  font-weight: 500;
+  font-size: u(21);
+  line-height: 1.7;
+  color: var(--text, #2c2c29);
+
+  @include bp-tab {
+    font-size: u(17);
+  }
+  @include bp-mo {
+    font-size: u(15);
+  }
+}
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: u(10);
+  margin-top: u(28);
+
+  li {
+    position: relative;
+    padding-left: u(30);
+    font-size: u(17);
+    line-height: 1.65;
+    color: var(--sub, #{$body});
+
+    &::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--point, #{$point});
+    }
+  }
+
+  @include bp-tab {
+    margin-top: u(20);
+
+    li {
+      font-size: u(15);
+    }
+  }
+  @include bp-mo {
+    li {
+      padding-left: u(22);
+      font-size: u(14);
+    }
+  }
+}
+.label {
+  font-family: $inter;
+  font-weight: 500;
+  font-size: u(14);
+  letter-spacing: 0.12em;
+  color: $mute;
+
+  @include bp-mo {
+    font-size: u(12);
+  }
+}
+
+// 회색 캔버스: 화면 끝까지
+.canvas {
+  display: block;
+  width: calc(100% + #{u(160)});
+  max-width: none !important;
+  margin: u(-84) u(-80) 0;
+
+  @include bp-tab {
+    width: calc(100% + #{u(80)});
+    margin: 0 u(-40);
+  }
+  @include bp-mo {
+    width: calc(100% + #{u(40)});
+    margin: 0 u(-20);
+  }
+}
+
+// ── 00 Overview ─────────────────────────────────────────
+.diagrams {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: u(40);
+
+  li {
+    position: relative;
+  }
+  img {
+    display: block;
+    width: 100%;
+  }
+  .label {
+    margin-top: u(28);
+  }
+  strong {
+    display: block;
+    margin-top: u(11);
+    font-size: u(26);
+    letter-spacing: -0.02em;
+    color: $ink;
+  }
+  p:last-child {
+    max-width: u(520);
+    margin-top: u(15);
+    font-size: u(17);
+    line-height: 1.65;
+    color: $body;
+  }
+
+  @include bp-tab {
+    grid-template-columns: 1fr;
+    gap: u(40);
+
+    strong {
+      font-size: u(20);
+    }
+    p:last-child {
+      font-size: u(15);
+    }
+  }
+}
+// 다이어그램 사이 화살표 (시안: 이미지 오른쪽 6px, 세로 가운데)
+.diagramArrow {
+  position: absolute;
+  top: u(183);
+  left: calc(100% + #{u(6)});
+  width: u(28) !important;
+  height: auto;
+
+  @include bp-tab {
+    display: none !important;
+  }
+}
+
+.processHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: u(82) 0 u(27);
+
+  @include bp-tab {
+    margin-top: u(56);
+  }
+}
+.legend {
+  display: flex;
+  gap: u(26);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: u(6);
+    font-weight: 500;
+    font-size: u(14);
+
+    &::before {
+      content: '';
+      width: u(8);
+      height: u(8);
+      border-radius: 50%;
+      background: currentColor;
+    }
+  }
+
+  @include bp-mo {
+    gap: u(12);
+
+    li {
+      font-size: u(12);
+    }
+  }
+}
+.stages {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: u(16);
+
+  li {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 0;
+  }
+
+  strong {
+    margin-top: u(6);
+    font-size: u(18);
+    color: $ink;
+  }
+
+  @include bp-tab {
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: u(36);
+  }
+  @include bp-mo {
+    grid-template-columns: repeat(2, 1fr);
+
+    strong {
+      font-size: u(15);
+    }
+  }
+}
+.stageShot {
+  position: relative;
+  display: block;
+  border-bottom: u(3) solid currentColor;
+  padding-bottom: u(16);
+
+  img:first-child {
+    display: block;
+    width: 100%;
+    border-radius: u(4);
+  }
+}
+.stageArrow {
+  position: absolute;
+  top: u(78);
+  left: calc(100% + #{u(2)});
+  width: u(12) !important;
+
+  @include bp-tab {
+    display: none !important;
+  }
+}
+.stageNum {
+  margin-top: u(15);
+  font-family: $serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: u(40);
+  line-height: 1;
+  color: $ink;
+
+  @include bp-mo {
+    font-size: u(32);
+  }
+}
+.stageEn {
+  margin-top: u(12);
+  font-family: $inter;
+  font-weight: 500;
+  font-size: u(15);
+  color: $ink;
+}
+.stagePhase {
+  margin-top: u(10);
+  font-weight: 500;
+  font-size: u(14);
+}
+
+// ── 01 Sketch · 07 Develop 목록 ─────────────────────────
+.sketch {
+  display: grid;
+  grid-template-columns: u(600) u(600) u(480);
+  justify-content: space-between;
+  align-items: start;
+
+  figure img {
+    display: block;
+    width: 100%;
+    box-shadow: 0 u(16) u(40) rgba(0, 0, 0, 0.08);
+  }
+
+  @include bp-tab {
+    grid-template-columns: 1fr 1fr;
+    gap: u(32) u(24);
+
+    .list {
+      grid-column: 1 / -1;
+    }
+  }
+}
+figure {
+  margin: 0;
+}
+figcaption {
+  margin-top: u(18);
+  font-weight: 500;
+  font-size: u(15);
+  color: $body;
+
+  @include bp-mo {
+    margin-top: u(10);
+    font-size: u(12);
+  }
+}
+.list {
+  ol,
+  dl {
+    margin-top: u(23);
+    border-top: 1px solid rgba($ink, 0.15);
+  }
+  li,
+  dl > div {
+    display: flex;
+    align-items: baseline;
+    border-bottom: 1px solid rgba($ink, 0.15);
+  }
+  li {
+    padding: u(14) 0 u(23);
+  }
+  b {
+    display: block;
+    font-family: $inter;
+    font-weight: 500;
+    font-size: u(17);
+    color: $ink;
+  }
+  li span span {
+    display: block;
+    margin-top: u(6);
+    font-size: u(15);
+    color: $body;
+  }
+}
+.listNum {
+  flex: none;
+  width: u(40);
+  font-family: $serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: u(30);
+  line-height: 1;
+  color: $point;
+}
+
+.develop {
+  display: grid;
+  grid-template-columns: u(1000) u(680);
+  justify-content: space-between;
+  align-items: start;
+
+  > img {
+    display: block;
+    width: 100%;
+  }
+
+  @include bp-tab {
+    grid-template-columns: 1fr;
+    gap: u(40);
+  }
+}
+.stack {
+  .label {
+    color: #8a8a95;
+  }
+  dl {
+    border-top-color: rgba(#fff, 0.14);
+  }
+  dl > div {
+    padding: u(21) 0;
+    border-bottom-color: rgba(#fff, 0.14);
+  }
+  dt {
+    flex: none;
+    width: u(140);
+    font-family: $inter;
+    font-weight: 500;
+    font-size: u(15);
+    color: #a99be0;
+  }
+  dd {
+    font-weight: 500;
+    font-size: u(19);
+    color: #fff;
+  }
+
+  @include bp-mo {
+    dt {
+      width: u(80);
+      font-size: u(13);
+    }
+    dd {
+      font-size: u(15);
+    }
+  }
+}
+
+// ── 03 Feedback ─────────────────────────────────────────
+.feedback {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1px solid $ink;
+  text-align: left;
+
+  th {
+    padding: u(19) 0 u(30);
+    font-family: $inter;
+    font-weight: 500;
+    font-size: u(13);
+    letter-spacing: 0.12em;
+    color: $mute;
+  }
+  th:nth-child(1) {
+    width: u(120);
+  }
+  th:nth-child(2) {
+    width: u(560);
+  }
+  th:nth-child(3) {
+    width: u(80);
+  }
+  th:nth-child(4) {
+    width: u(620);
+  }
+  td {
+    padding: u(20) 0;
+    border-bottom: 1px solid rgba($ink, 0.12);
+    vertical-align: top;
+  }
+  tbody tr:first-child td {
+    border-top: 0;
+  }
+
+  @include bp-mo {
+    thead {
+      display: none;
+    }
+    tr {
+      display: grid;
+      grid-template-columns: u(40) 1fr;
+      padding: u(18) 0;
+      border-bottom: 1px solid rgba($ink, 0.12);
+    }
+    td {
+      padding: 0;
+      border: 0;
+    }
+    td:nth-child(n + 3) {
+      grid-column: 2;
+      margin-top: u(6);
+    }
+    .to {
+      display: none;
+    }
+  }
+}
+.after {
+  color: $point !important;
+}
+.pin {
+  display: inline-grid;
+  place-items: center;
+  width: u(32);
+  height: u(32);
+  border: 2px solid #fff;
+  border-radius: u(16) u(16) u(16) u(2);
+  background: #7b61ff;
+  box-shadow: 0 u(3) u(8) rgba(0, 0, 0, 0.2);
+  font-family: $inter;
+  font-weight: 600;
+  font-size: u(13);
+  color: #fff;
+
+  @include bp-mo {
+    width: u(26);
+    height: u(26);
+    font-size: u(11);
+  }
+}
+.before {
+  padding-top: u(28) !important;
+  padding-right: u(40) !important;
+  font-size: u(18);
+  line-height: 1.5;
+  color: $mute;
+
+  @include bp-mo {
+    padding: u(2) 0 0 !important;
+    font-size: u(14);
+    text-decoration: line-through;
+  }
+}
+.to {
+  padding-top: u(24) !important;
+  font-size: u(22);
+  color: $point;
+}
+.afterText {
+  padding-top: u(26) !important;
+  padding-right: u(60) !important;
+  font-weight: 700;
+  font-size: u(19);
+  line-height: 1.5;
+  color: $ink;
+
+  @include bp-mo {
+    padding: 0 !important;
+    font-size: u(15);
+  }
+}
+.why {
+  padding-top: u(28) !important;
+  font-size: u(16);
+  line-height: 1.5;
+  color: $body;
+
+  @include bp-mo {
+    padding: 0 !important;
+    font-size: u(13);
+  }
+}
+
+// ── 08 Launch ───────────────────────────────────────────
+.launch {
+  display: grid;
+  grid-template-columns: 1180fr 250fr 240fr;
+  gap: u(60) u(30);
+  align-items: start;
+
+  figure:first-child {
+    margin-right: u(30);
+  }
+  img {
+    display: block;
+    width: 100%;
+  }
+
+  @include bp-tab {
+    grid-template-columns: 1fr 1fr;
+
+    figure:first-child {
+      grid-column: 1 / -1;
+      margin-right: 0;
+    }
+  }
+}
