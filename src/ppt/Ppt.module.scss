@@ -1,0 +1,419 @@
+// PPT 페이지 (Figma: 3차 · PPT 페이지). Hero · Works 카드 · Skill · 푸터는 Renewal.module.scss를 쓰고,
+// 여기에는 PPT에서 달라지는 값과 덱 섹션만 둔다. u(n)은 리뉴얼과 같은 비례 단위.
+@use '../renewal/units' as *;
+
+$ink: #0e0e0e;
+$point: #6c5ba6;
+$serif: 'Cormorant Garamond', 'Pretendard Variable', serif;
+$inter: 'Inter', 'Pretendard Variable', system-ui, sans-serif;
+
+.ppt {
+  word-break: keep-all;
+}
+.pcOnly {
+  @include bp-tab {
+    display: none;
+  }
+}
+
+// ── Hero: 메인보다 가벼운 제목, 긴 소개 문구, 두 단어짜리 큰 이름 ──
+.heroTitle {
+  font-weight: 400 !important;
+}
+.heroDesc {
+  max-width: u(693) !important;
+  font-size: u(17.33) !important;
+  line-height: 1.75 !important;
+
+  @include bp-tab {
+    max-width: u(520) !important;
+    font-size: u(13) !important;
+  }
+  @include bp-mo {
+    max-width: none !important;
+  }
+}
+.bigName {
+  font-size: u(176) !important;
+
+  @include bp-tab {
+    font-size: u(75) !important;
+  }
+  @include bp-mo {
+    font-size: u(43.68) !important;
+    letter-spacing: 0 !important;
+  }
+}
+
+// ── Works: 16:9 표지 3열 (태블릿 2열, 모바일은 큰 미리보기) ──
+.worksHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.worksCount {
+  display: none;
+  font-family: $inter;
+  font-weight: 500;
+  font-size: u(17);
+
+  @include bp-tab {
+    display: block;
+  }
+}
+.grid {
+  grid-template-columns: repeat(3, 1fr) !important;
+  margin-top: u(48);
+
+  > li > a > span:first-child {
+    aspect-ratio: 16 / 9;
+  }
+  @include bp-tab {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+.works > div:last-child > div:first-child {
+  // 모바일 큰 미리보기(Gallery)도 표지 비율 그대로
+  aspect-ratio: 16 / 9;
+}
+
+// ── 덱 섹션 ────────────────────────────────────────────
+.deck {
+  --fg: #{$ink};
+  --num: #{$point};
+  --meta: #8a8a85;
+  --text: #4a4a45;
+  --tag: #{$point};
+  --line: #{rgba($ink, 0.15)};
+  --btn: #{rgba($ink, 0.25)};
+  position: relative;
+  padding: u(110) u(80) u(120);
+  background: #f1f1ef;
+  color: var(--fg);
+
+  // 위쪽 구분선 (양옆 여백 안쪽)
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: u(80);
+    right: u(80);
+    height: 1px;
+    background: var(--line);
+  }
+
+  @include bp-tab {
+    padding: u(88) u(40) u(88);
+
+    &::before {
+      left: u(40);
+      right: u(40);
+    }
+  }
+  @include bp-mo {
+    padding: u(64) u(20) u(64);
+
+    &::before {
+      left: u(20);
+      right: u(20);
+    }
+  }
+}
+.dark {
+  --fg: #fff;
+  --num: #a99be0;
+  --meta: #8a8a95;
+  --text: #a0a0a8;
+  --tag: #a99be0;
+  --line: transparent;
+  --btn: #{rgba(#fff, 0.25)};
+  background: #0e0e10;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: u(720) u(880);
+  justify-content: space-between;
+  scroll-margin-top: var(--hdr);
+
+  @include bp-tab {
+    grid-template-columns: 1fr;
+  }
+}
+.num {
+  font-family: $serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: u(96);
+  line-height: 1;
+  color: var(--num);
+
+  @include bp-tab {
+    font-size: u(64);
+  }
+  @include bp-mo {
+    font-size: u(52);
+  }
+}
+.title {
+  margin-top: u(34);
+  font-weight: 700;
+  font-size: u(44);
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+
+  @include bp-tab {
+    margin-top: u(18);
+    font-size: u(32);
+  }
+  @include bp-mo {
+    margin-top: u(14);
+    font-size: u(26);
+  }
+}
+.meta {
+  margin-top: u(20);
+  font-family: $inter;
+  font-weight: 500;
+  font-size: u(16);
+  color: var(--meta);
+
+  @include bp-tab {
+    margin-top: u(16);
+    font-size: u(13);
+  }
+  @include bp-mo {
+    margin-top: u(12);
+  }
+}
+.desc {
+  margin-top: u(18);
+  font-size: u(18);
+  line-height: 1.75;
+  color: var(--text);
+
+  @include bp-tab {
+    margin-top: u(16);
+    font-size: u(15);
+    line-height: 1.72;
+  }
+  @include bp-mo {
+    margin-top: u(12);
+    font-size: u(14);
+  }
+}
+.tags {
+  margin-top: u(22);
+  font-weight: 500;
+  font-size: u(15);
+  color: var(--tag);
+  white-space: pre-wrap;
+
+  @include bp-tab {
+    margin-top: u(14);
+    font-size: u(13);
+  }
+}
+
+.body {
+  display: grid;
+  grid-template-columns: u(1160) u(568);
+  justify-content: space-between;
+  align-items: start;
+  margin-top: u(104);
+
+  @include bp-tab {
+    grid-template-columns: 1fr;
+    gap: u(18);
+    margin-top: u(32);
+  }
+  @include bp-mo {
+    gap: u(14);
+    margin-top: u(28);
+  }
+}
+.viewer {
+  position: relative;
+}
+.slide {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  box-shadow: 0 u(24) u(60) rgba(0, 0, 0, 0.12);
+  cursor: zoom-in;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+.zoom {
+  position: absolute;
+  top: u(16);
+  right: u(16);
+  display: grid;
+  place-items: center;
+  width: u(28);
+  height: u(28);
+  border-radius: 50%;
+  background: rgba(#000, 0.55);
+  font-family: $inter;
+  font-size: u(14);
+  color: #fff;
+
+  @include bp-tab {
+    display: none;
+  }
+}
+.badge {
+  display: none;
+
+  @include bp-tab {
+    position: absolute;
+    top: u(12);
+    right: u(12);
+    display: grid;
+    place-items: center;
+    width: u(64);
+    height: u(24);
+    border-radius: u(12);
+    background: rgba(#000, 0.55);
+    font-family: $inter;
+    font-weight: 500;
+    font-size: u(12);
+    color: #fff;
+  }
+}
+.overlayArrow {
+  display: none;
+
+  @include bp-tab {
+    position: absolute;
+    top: 50%;
+    right: u(12);
+    display: grid;
+    place-items: center;
+    width: u(32);
+    height: u(32);
+    margin-top: u(-16);
+    border-radius: 50%;
+    background: rgba(#fff, 0.85);
+    font-family: $inter;
+    font-weight: 500;
+    font-size: u(18);
+    line-height: 1;
+    color: $ink;
+  }
+}
+.overlayPrev {
+  @include bp-tab {
+    right: auto;
+    left: u(12);
+  }
+}
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: u(28);
+  font-family: $inter;
+  font-weight: 500;
+  font-size: u(15);
+
+  @include bp-tab {
+    display: none;
+  }
+}
+.arrows {
+  display: flex;
+  gap: u(8);
+  margin-right: u(56);
+
+  button {
+    display: grid;
+    place-items: center;
+    width: u(44);
+    height: u(44);
+    border: 1px solid var(--btn);
+    border-radius: 50%;
+    font-size: u(20);
+    line-height: 1;
+    color: var(--fg);
+    transition: background 0.2s;
+
+    &:hover {
+      background: var(--btn);
+    }
+  }
+}
+
+.side {
+  @include bp-tab {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: u(16);
+
+  // PC: 표지는 왼쪽에 크게 있으니 빼고, 9쪽 넘는 것은 '+ N pages'
+  > li:first-child,
+  > .thumbExtra {
+    display: none;
+  }
+  @include bp-tab {
+    display: flex;
+    gap: u(8);
+
+    > li {
+      flex: none;
+      width: calc((100% - #{u(32)}) / 5);
+    }
+    > li:first-child,
+    > .thumbExtra {
+      display: block;
+    }
+  }
+  @include bp-mo {
+    > li {
+      width: calc((100% - #{u(24)}) / 4);
+    }
+  }
+}
+.thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  transition: opacity 0.2s;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  &:hover {
+    opacity: 0.8;
+  }
+}
+.thumbOn {
+  @include bp-tab {
+    outline-color: $point;
+  }
+}
+.morePages {
+  margin-top: u(20);
+  font-family: $inter;
+  font-weight: 500;
+  font-size: u(15);
+  color: var(--meta);
+
+  @include bp-tab {
+    display: none;
+  }
+}
