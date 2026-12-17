@@ -103,6 +103,7 @@ const TOOL_NAME: Record<string, string> = {
   notion: 'Notion',
   claude: 'Claude',
   chatgpt: 'ChatGPT',
+  supabase: 'Supabase',
 }
 export const toolIcons = (...ids: string[]) =>
   ids.map((id) => ({

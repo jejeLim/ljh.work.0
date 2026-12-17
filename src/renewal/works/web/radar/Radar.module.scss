@@ -1,0 +1,633 @@
+// web/13 나라장터 입찰레이더 — 회색 밴드 · 브라우저 창 · 서비스 구조도 (Figma: Detail — web/13, PC 1920)
+// 단계 머리글은 ../portfolio/Portfolio.module.scss 를 함께 쓴다. 태블릿 · 모바일은 한 줄로 쌓는다.
+@use '../../../units' as *;
+
+$ink: #14171c;
+$sub: #626a77;
+$line: #dce2e9;
+$blue: #0072b1;
+$serif: 'Cormorant Garamond', 'Pretendard Variable', serif;
+
+// ── 단계: 머리글 아래 회색 밴드가 화면 끝까지 ─────────────
+.step {
+  padding-bottom: u(50);
+}
+.head {
+  margin-bottom: u(66);
+
+  @include bp-tab {
+    margin-bottom: u(40);
+  }
+  @include bp-mo {
+    margin-bottom: u(28);
+  }
+}
+.band {
+  margin: 0 u(-80);
+  padding: u(60) u(80);
+  background: #e5e5e5;
+
+  @include bp-tab {
+    margin: 0 u(-40);
+    padding: u(40);
+  }
+  @include bp-mo {
+    margin: 0 u(-20);
+    padding: u(28) u(20);
+  }
+}
+.blue {
+  background: #f3f5f8;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: u(48) u(40);
+
+  @include bp-tab {
+    grid-template-columns: 1fr;
+    gap: u(28);
+  }
+}
+.top {
+  align-items: start;
+}
+.one {
+  width: u(1300);
+  margin: 0 auto;
+
+  @include bp-tab {
+    width: auto;
+  }
+}
+.side {
+  display: grid;
+  gap: u(40);
+  align-items: start;
+
+  @include bp-tab {
+    grid-template-columns: 1fr !important;
+    gap: u(28);
+  }
+}
+.side07 {
+  grid-template-columns: u(1100) u(620);
+}
+.side08 {
+  grid-template-columns: u(1060) u(660);
+}
+.stack {
+  display: grid;
+  gap: u(40);
+
+  @include bp-tab {
+    gap: u(28);
+  }
+}
+
+// 기획 문서 캡처
+.doc {
+  img {
+    display: block;
+    width: 100%;
+    border: 1px solid $line;
+    border-radius: u(10);
+    background: #fff;
+  }
+  figcaption {
+    margin-top: u(20);
+    font-weight: 500;
+    font-size: u(15);
+    color: #4a4a45;
+
+    @include bp-mo {
+      margin-top: u(12);
+      font-size: u(13);
+    }
+  }
+}
+
+// ── 브라우저 창 ─────────────────────────────────────────
+// --b: 1px 단위. 기본은 페이지 비례 단위, 키 비주얼에서는 키 비주얼 폭 기준
+.browser {
+  --b: var(--u);
+  overflow: hidden;
+  border: 1px solid $line;
+  border-radius: calc(var(--b) * 14);
+  background: #fff;
+
+  > img {
+    display: block;
+    width: 100%;
+  }
+}
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--b) * 43);
+  border-bottom: 1px solid #e3e8ee;
+  background: #f6f8fa;
+}
+.dots {
+  position: absolute;
+  left: calc(var(--b) * 17);
+  display: flex;
+  gap: calc(var(--b) * 7);
+
+  img {
+    width: calc(var(--b) * 11);
+    height: calc(var(--b) * 11);
+  }
+}
+.barPlain {
+  border-bottom: 0;
+}
+.url {
+  overflow: hidden;
+  width: calc(var(--b) * 420);
+  max-width: 60%;
+  height: calc(var(--b) * 26);
+  border: 1px solid #e3e8ee;
+  border-radius: calc(var(--b) * 13);
+  background: #fff;
+  font-weight: 500;
+  font-size: calc(var(--b) * 12);
+  line-height: calc(var(--b) * 24);
+  color: #7a8594;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+// 다크 모드 화면용 창
+.browserDark {
+  border-color: #2a313a;
+  background: #171b21;
+
+  .bar {
+    border-bottom-color: #2a313a;
+    background: #1e232a;
+  }
+  .url {
+    border-color: #2a313a;
+    background: #171b21;
+    color: #8f98a6;
+  }
+}
+
+// ── 03 다크 모드 밴드 (회색 밴드 아래 화면 끝까지) ─────────
+.darkBand {
+  margin: u(18) u(-80) u(-50);
+  padding: u(70) u(80) u(90);
+  background: #0e1116;
+
+  @include bp-tab {
+    margin: u(18) u(-40) u(-50);
+    padding: u(48) u(40);
+  }
+  @include bp-mo {
+    margin: u(12) u(-20) u(-50);
+    padding: u(36) u(20);
+  }
+}
+.darkLabel {
+  font-weight: 500;
+  font-size: u(15);
+  letter-spacing: 0.12em;
+  color: #5ab3e8;
+
+  @include bp-mo {
+    font-size: u(12);
+  }
+}
+.darkTitle {
+  margin-top: u(9);
+  font-weight: 700;
+  font-size: u(28);
+  letter-spacing: -0.02em;
+  color: #e9ecf0;
+
+  @include bp-mo {
+    font-size: u(20);
+  }
+}
+.darkDesc {
+  margin: u(14) 0 u(62);
+  font-weight: 500;
+  font-size: u(15);
+  color: #8f98a6;
+
+  @include bp-tab {
+    margin-bottom: u(32);
+  }
+  @include bp-mo {
+    font-size: u(14);
+    line-height: 1.6;
+  }
+}
+
+// ── 키 비주얼: 1920×1080 시안 좌표를 폭에 맞춰 비례 ─────────
+.kv {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1920 / 1080;
+  background: #eaf1f7;
+}
+.kvShot {
+  --b: calc(100cqw / 1920);
+  position: absolute;
+
+  .browser {
+    --b: calc(100cqw / 1920);
+  }
+}
+.kvDash {
+  left: calc(100% * 310 / 1920);
+  top: calc(100% * 110 / 1080);
+  width: calc(100% * 1300 / 1920);
+}
+.kvDetail,
+.kvNoti {
+  z-index: 1;
+
+  .browser {
+    box-shadow: 0 calc(var(--b) * 24) calc(var(--b) * 60) rgba(13, 38, 64, 0.14);
+  }
+}
+.kvDetail {
+  left: calc(100% * 70 / 1920);
+  top: calc(100% * 560 / 1080);
+  width: calc(100% * 680 / 1920);
+}
+.kvNoti {
+  left: calc(100% * 1170 / 1920);
+  top: calc(100% * 600 / 1080);
+  width: calc(100% * 680 / 1920);
+}
+
+// ── 09 Develop ─────────────────────────────────────────
+.eyebrow {
+  font-weight: 500;
+  font-size: u(13);
+  letter-spacing: 0.12em;
+  color: $blue;
+}
+.devRow {
+  display: grid;
+  grid-template-columns: u(1100) u(620);
+  gap: u(40);
+
+  @include bp-tab {
+    grid-template-columns: 1fr;
+    gap: u(28);
+  }
+}
+
+// 구조도: --a = 시안 1px. 좁은 화면에서는 최소 크기를 지키고 가로 스크롤
+.archScroll {
+  container-type: inline-size;
+  overflow-x: auto;
+  border-radius: u(20);
+  background: #fff;
+}
+.arch {
+  --a: max(calc(100cqw / 1100), 0.62px);
+  position: relative;
+  width: calc(var(--a) * 1100);
+  height: calc(var(--a) * 700);
+  font-weight: 500;
+
+  > * {
+    position: absolute;
+  }
+  .eyebrow {
+    left: calc(var(--a) * 40);
+    top: calc(var(--a) * 36);
+    font-size: calc(var(--a) * 13);
+  }
+}
+.archTitle {
+  left: calc(var(--a) * 40);
+  top: calc(var(--a) * 60);
+  font-weight: 700;
+  font-size: calc(var(--a) * 28);
+  color: $ink;
+}
+.archDesc {
+  left: calc(var(--a) * 40);
+  top: calc(var(--a) * 104);
+  font-size: calc(var(--a) * 16);
+  color: $sub;
+}
+.node,
+.worker {
+  overflow: hidden;
+  border-radius: calc(var(--a) * 16);
+  padding: calc(var(--a) * 21) calc(var(--a) * 22);
+
+  strong {
+    display: block;
+    font-weight: 700;
+    font-size: calc(var(--a) * 20);
+  }
+  > p {
+    margin-top: calc(var(--a) * 8);
+    font-size: calc(var(--a) * 14);
+    line-height: 1.5;
+  }
+}
+.node {
+  width: calc(var(--a) * 230);
+  height: calc(var(--a) * 150);
+  border: calc(var(--a) * 1.5) solid $line;
+  background: #fff;
+  color: $ink;
+
+  > p {
+    color: $sub;
+  }
+}
+.nBrowser {
+  left: calc(var(--a) * 40);
+  top: calc(var(--a) * 250);
+}
+.nDb {
+  left: calc(var(--a) * 830);
+  top: calc(var(--a) * 180);
+}
+.nApi {
+  left: calc(var(--a) * 830);
+  top: calc(var(--a) * 450);
+}
+.worker {
+  left: calc(var(--a) * 400);
+  top: calc(var(--a) * 180);
+  width: calc(var(--a) * 300);
+  height: calc(var(--a) * 420);
+  padding: calc(var(--a) * 22) calc(var(--a) * 20) 0;
+  background: $blue;
+  color: #fff;
+
+  strong,
+  > p {
+    padding: 0 calc(var(--a) * 4);
+  }
+  > p {
+    color: #d6e9f5;
+  }
+  ul {
+    display: grid;
+    gap: calc(var(--a) * 12);
+    margin-top: calc(var(--a) * 22);
+  }
+  li {
+    height: calc(var(--a) * 52);
+    padding-left: calc(var(--a) * 18);
+    border-radius: calc(var(--a) * 10);
+    background: rgba(255, 255, 255, 0.12);
+    font-size: calc(var(--a) * 15);
+    line-height: calc(var(--a) * 52);
+    white-space: pre;
+  }
+}
+.aLabel {
+  font-size: calc(var(--a) * 13);
+  color: $sub;
+  white-space: nowrap;
+
+  &.point {
+    color: $blue;
+  }
+}
+.aQuery {
+  left: calc(var(--a) * 145);
+  top: calc(var(--a) * 150);
+  width: calc(var(--a) * 812);
+  height: calc(var(--a) * 110);
+}
+.aQueryLabel {
+  left: calc(var(--a) * 421.5);
+  top: calc(var(--a) * 149);
+  padding: 0 calc(var(--a) * 10);
+  background: #fff;
+  line-height: calc(var(--a) * 20);
+}
+.aReq {
+  left: calc(var(--a) * 262);
+  top: calc(var(--a) * 317);
+}
+.aReqLabel {
+  left: calc(var(--a) * 291);
+  top: calc(var(--a) * 298);
+}
+.aSave {
+  left: calc(var(--a) * 692);
+  top: calc(var(--a) * 247);
+}
+.aSaveLabel {
+  left: calc(var(--a) * 753);
+  top: calc(var(--a) * 228);
+}
+.aCollect {
+  left: calc(var(--a) * 692);
+  top: calc(var(--a) * 517);
+}
+.aCollectLabel {
+  left: calc(var(--a) * 726);
+  top: calc(var(--a) * 498);
+}
+.aReq,
+.aSave,
+.aCollect {
+  width: calc(var(--a) * 146);
+  height: calc(var(--a) * 16);
+}
+.aPush {
+  left: calc(var(--a) * 542);
+  top: calc(var(--a) * 592);
+  width: calc(var(--a) * 16);
+  height: calc(var(--a) * 46);
+}
+.aPushLabel {
+  left: calc(var(--a) * 569.5);
+  top: calc(var(--a) * 604);
+}
+.pushPill {
+  left: calc(var(--a) * 445);
+  top: calc(var(--a) * 630);
+  width: calc(var(--a) * 210);
+  height: calc(var(--a) * 54);
+  border: calc(var(--a) * 1.5) solid $line;
+  border-radius: calc(var(--a) * 27);
+  background: #fff;
+  font-size: calc(var(--a) * 14);
+  line-height: calc(var(--a) * 51);
+  color: $ink;
+  text-align: center;
+}
+
+.devPoints {
+  padding: u(36) u(40);
+  border-radius: u(20);
+  background: #fff;
+
+  ol {
+    margin-top: u(34);
+  }
+  li {
+    display: grid;
+    grid-template-columns: u(76) 1fr;
+    padding: u(16) 0 u(57);
+
+    & + li {
+      padding-top: u(24);
+      border-top: 1px solid #e6eaef;
+    }
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+  strong {
+    display: block;
+    margin-top: u(6);
+    font-weight: 700;
+    font-size: u(21);
+    color: $ink;
+  }
+  li p {
+    margin-top: u(13);
+    font-weight: 500;
+    font-size: u(15);
+    line-height: 1.65;
+    color: $sub;
+  }
+
+  @include bp-mo {
+    padding: u(28) u(20);
+
+    li {
+      grid-template-columns: u(48) 1fr;
+      padding-bottom: u(28);
+    }
+    strong {
+      font-size: u(17);
+    }
+    li p {
+      font-size: u(14);
+    }
+  }
+}
+.devNum {
+  font-family: $serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: u(40);
+  color: $blue;
+
+  @include bp-mo {
+    font-size: u(30);
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: u(46);
+
+  li {
+    padding: u(0) u(20);
+
+    & + li {
+      padding-left: u(40);
+      border-left: 1px solid #c9d1da;
+    }
+  }
+  @include bp-tab {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: u(28);
+
+    li:nth-child(3) {
+      padding-left: u(20);
+      border-left: 0;
+    }
+  }
+}
+.statNum {
+  font-family: $serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: u(72);
+  color: $ink;
+
+  @include bp-mo {
+    font-size: u(48);
+  }
+}
+.statUnit {
+  margin-left: u(6);
+  font-weight: 700;
+  font-size: u(20);
+  color: $ink;
+
+  @include bp-mo {
+    font-size: u(15);
+  }
+}
+.statLabel {
+  margin-top: u(4);
+  font-weight: 500;
+  font-size: u(15);
+  color: $sub;
+
+  @include bp-mo {
+    font-size: u(13);
+  }
+}
+
+.tech {
+  margin-top: u(40);
+  padding-top: u(32);
+  border-top: 1px solid $line;
+
+  dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: u(29) 0;
+    margin-top: u(22);
+  }
+  div {
+    display: grid;
+    grid-template-columns: u(120) 1fr;
+  }
+  dt {
+    font-weight: 700;
+    font-size: u(16);
+    color: $ink;
+  }
+  dd {
+    margin: 0;
+    font-weight: 500;
+    font-size: u(16);
+    color: $sub;
+  }
+  @include bp-tab {
+    dl {
+      grid-template-columns: 1fr;
+      gap: u(16);
+    }
+  }
+  @include bp-mo {
+    div {
+      grid-template-columns: 1fr;
+      gap: u(4);
+    }
+    dt,
+    dd {
+      font-size: u(14);
+    }
+  }
+}

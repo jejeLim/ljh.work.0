@@ -89,12 +89,20 @@ const LANDING_CARDS: WorkCard[] = WEBSITES.filter((w) => !['b', 'c', 'j'].includ
   href: `works/web/${LANDING_SLUG[w.id]}/`,
 }))
 
-// 이 포트폴리오 사이트 자체의 제작 과정 (Figma: Detail — web/12). 웹 탭 맨 앞
+// 이 포트폴리오 사이트 자체의 제작 과정 (Figma: Detail — web/12). 웹 탭 · 전체 탭 2번째
 const PORTFOLIO_CARD: WorkCard = {
   title: '포트폴리오 사이트 리뉴얼 · 기획부터 개발까지',
   tags: ['UX기획', 'UI디자인', 'React', '반응형'],
   image: thumb['web-12'],
   href: 'works/web/portfolio/',
+}
+
+// 나라장터 입찰레이더 (Figma: Detail — web/13). 웹 탭 · 전체 탭 모두 맨 앞 (포트폴리오 리뉴얼은 2번째)
+const RADAR_CARD: WorkCard = {
+  title: '나라장터 입찰레이더 · 기획부터 개발까지',
+  tags: ['서비스기획', 'UI디자인', 'React', 'Supabase'],
+  image: thumb['web-13'],
+  href: 'works/web/radar/',
 }
 
 // 모바일 미리보기에서 위쪽 기준으로 자를 썸네일 (중요한 내용이 위에 있는 것)
@@ -118,7 +126,7 @@ const POP_CARDS: WorkCard[] = [
 
 // slug = 카테고리 상세 페이지 폴더 이름 (renewal/works/<slug>/index.html)
 export const TAB_DEFS: { id: Category; slug: string; label: string; cards: () => WorkCard[] }[] = [
-  { id: 'Web', slug: 'web', label: '웹디자인 & 퍼블리싱', cards: () => [PORTFOLIO_CARD, ...WEB_CARDS, ...LANDING_CARDS] },
+  { id: 'Web', slug: 'web', label: '웹디자인 & 퍼블리싱', cards: () => [RADAR_CARD, PORTFOLIO_CARD, ...WEB_CARDS, ...LANDING_CARDS] },
   { id: 'App', slug: 'app', label: '앱기획 & 디자인', cards: () => cardsOf(project('app'), 'app') },
   { id: 'PPT', slug: 'ppt', label: 'PPT 디자인', cards: () => cardsOf(project('ppt'), 'ppt') },
   { id: 'Branding', slug: 'branding', label: '브랜딩 & 로고제작', cards: () => cardsOf(project('branding'), 'branding') },
@@ -145,9 +153,6 @@ const pinAt = (cards: WorkCard[], href: string, index: number) => {
   return [...rest.slice(0, index), card, ...rest.slice(index)]
 }
 
-// 섞기에서 뺀 카드를 원하는 자리에 끼운다 (포트폴리오 리뉴얼: 웹 탭 맨 앞이지만 전체 탭 섞기 순서는 흔들지 않고 외교부 자리 → 10)
-const insertAt = (cards: WorkCard[], card: WorkCard, index: number) => [...cards.slice(0, index), card, ...cards.slice(index)]
-
 // 전체 탭에서 두 카드 자리를 맞바꾼다
 const swap = (cards: WorkCard[], a: string, b: string) => {
   const i = cards.findIndex((c) => c.href === a)
@@ -159,7 +164,7 @@ const swap = (cards: WorkCard[], a: string, b: string) => {
 }
 
 export const WORK_TABS: WorkTab[] = [
-  { id: 'All', label: '전체', cards: insertAt(swap(pinAt(mixEvenly(categoryTabs.map((t) => t.cards.filter((c) => c !== PORTFOLIO_CARD))), 'works/web/olea/', 11), 'works/app/d2b/', 'works/branding/banimani/'), PORTFOLIO_CARD, 10) },
+  { id: 'All', label: '전체', cards: [RADAR_CARD, PORTFOLIO_CARD, ...swap(swap(swap(swap(pinAt(mixEvenly(categoryTabs.map((t) => t.cards.filter((c) => c !== PORTFOLIO_CARD && c !== RADAR_CARD))), 'works/web/olea/', 11), 'works/app/d2b/', 'works/branding/banimani/'), 'works/web/olea/', 'works/web/mofa/'), 'works/web/olea/', 'works/ppt/definite/'), 'works/web/dapa/', 'works/branding/modeny/')] },
   ...categoryTabs,
 ]
 export const TOTAL_WORKS = WORK_TABS[0].cards.length

@@ -86,6 +86,7 @@ export default defineConfig({
         renewalWeb_lithe: fileURLToPath(new URL('./works/web/lithe/index.html', import.meta.url)),
         renewalWeb_noru: fileURLToPath(new URL('./works/web/noru/index.html', import.meta.url)),
         renewalWeb_portfolio: fileURLToPath(new URL('./works/web/portfolio/index.html', import.meta.url)),
+        renewalWeb_radar: fileURLToPath(new URL('./works/web/radar/index.html', import.meta.url)),
         renewalPop_nh: fileURLToPath(new URL('./works/pop/nh/index.html', import.meta.url)),
         renewalPop_print: fileURLToPath(new URL('./works/pop/print/index.html', import.meta.url)),
       },
