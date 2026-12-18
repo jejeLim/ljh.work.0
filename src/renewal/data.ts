@@ -128,7 +128,7 @@ const POP_CARDS: WorkCard[] = [
 export const TAB_DEFS: { id: Category; slug: string; label: string; cards: () => WorkCard[] }[] = [
   { id: 'Web', slug: 'web', label: '웹디자인 & 퍼블리싱', cards: () => [RADAR_CARD, PORTFOLIO_CARD, ...WEB_CARDS, ...LANDING_CARDS] },
   { id: 'App', slug: 'app', label: '앱기획 & 디자인', cards: () => cardsOf(project('app'), 'app') },
-  { id: 'PPT', slug: 'ppt', label: 'PPT 디자인', cards: () => cardsOf(project('ppt'), 'ppt') },
+  { id: 'PPT', slug: 'ppt', label: 'PPT 디자인', cards: () => cardsOf(project('ppt'), 'ppt').filter((c) => c.href !== 'works/ppt/definite/') }, // 디피니트 회사소개서는 내림
   { id: 'Branding', slug: 'branding', label: '브랜딩 & 로고제작', cards: () => cardsOf(project('branding'), 'branding') },
   { id: 'Detail', slug: 'detail', label: '상세페이지', cards: () => cardsOf(project('detail'), 'detail') },
   { id: 'Content', slug: 'content', label: 'SNS 콘텐츠', cards: () => cardsOf(project('content'), 'content') },
@@ -164,7 +164,7 @@ const swap = (cards: WorkCard[], a: string, b: string) => {
 }
 
 export const WORK_TABS: WorkTab[] = [
-  { id: 'All', label: '전체', cards: [RADAR_CARD, PORTFOLIO_CARD, ...swap(swap(swap(swap(pinAt(mixEvenly(categoryTabs.map((t) => t.cards.filter((c) => c !== PORTFOLIO_CARD && c !== RADAR_CARD))), 'works/web/olea/', 11), 'works/app/d2b/', 'works/branding/banimani/'), 'works/web/olea/', 'works/web/mofa/'), 'works/web/olea/', 'works/ppt/definite/'), 'works/web/dapa/', 'works/branding/modeny/')] },
+  { id: 'All', label: '전체', cards: [RADAR_CARD, PORTFOLIO_CARD, ...swap(swap(swap(pinAt(mixEvenly(categoryTabs.map((t) => t.cards.filter((c) => c !== PORTFOLIO_CARD && c !== RADAR_CARD))), 'works/web/olea/', 11), 'works/app/d2b/', 'works/branding/banimani/'), 'works/web/olea/', 'works/web/mofa/'), 'works/web/dapa/', 'works/branding/modeny/')] },
   ...categoryTabs,
 ]
 export const TOTAL_WORKS = WORK_TABS[0].cards.length
@@ -216,3 +216,4 @@ const BRAND_NAMES = [
 export const BRANDS = Object.entries(brandImgs)
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([, src], i) => ({ src, name: BRAND_NAMES[i], dark: i === BRAND_NAMES.length - 1 }))
+  .filter((b) => b.name !== 'Dfinite') // 디피니트는 내림

@@ -16,7 +16,6 @@ const BRANDS: { name: string; file: string; w: number; h: number; crop?: [w: num
   { name: '외교부 행정전자서명 인증관리센터', file: 'mofa-gpki.png', w: 140, h: 38.1 },
   { name: 'NH선물', file: 'nhfutures.png', w: 140, h: 33.3 },
   { name: 'Banimani', file: 'banimani.jpg', w: 125.6, h: 40, crop: [221.24, 903.38, -99.7, -30.29] },
-  { name: 'Dfinite', file: 'dfinite.png', w: 118, h: 32.9 },
   { name: '케이사인', file: 'ksign.png', w: 140, h: 21.3 },
   { name: '엠랩', file: 'mlab.png', w: 52, h: 52 },
   { name: 'Joseon Global', file: 'joseon.png', w: 83.2, h: 52, multiply: true },

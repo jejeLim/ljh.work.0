@@ -1770,7 +1770,11 @@ $line-grid: rgba(255, 255, 255, 0.16);
   gap: 1px;
   margin-top: u(42.67);
   padding: 1px !important;
-  background: #bdbdb9;
+
+  // 선을 칸마다 그려서, 마지막 줄이 덜 찬 빈칸엔 배경이 안 보이게
+  > .logo_ {
+    box-shadow: 0 0 0 1px #bdbdb9;
+  }
 
   @include bp-tab {
     grid-template-columns: repeat(4, 1fr);

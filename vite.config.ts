@@ -72,7 +72,6 @@ export default defineConfig({
         renewalApp_groundk: fileURLToPath(new URL('./works/app/groundk/index.html', import.meta.url)),
         renewalApp_d2b: fileURLToPath(new URL('./works/app/d2b/index.html', import.meta.url)),
         renewalPpt_joseon: fileURLToPath(new URL('./works/ppt/joseon/index.html', import.meta.url)),
-        renewalPpt_definite: fileURLToPath(new URL('./works/ppt/definite/index.html', import.meta.url)),
         renewalPpt_npo: fileURLToPath(new URL('./works/ppt/npo/index.html', import.meta.url)),
         renewalPpt_harness: fileURLToPath(new URL('./works/ppt/harness/index.html', import.meta.url)),
         renewalPpt_om: fileURLToPath(new URL('./works/ppt/om/index.html', import.meta.url)),

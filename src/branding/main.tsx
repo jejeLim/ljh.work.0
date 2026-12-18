@@ -18,7 +18,6 @@ import banimaniOffline from '@/assets/branding/banimani-offline.jpg'
 import modenyPrint from '@/assets/branding/modeny-print.jpg'
 import modenyPromo from '@/assets/branding/modeny-promo.jpg'
 import deckJoseon from '@/assets/branding/deck-joseon.jpg'
-import deckDfinite from '@/assets/branding/deck-dfinite.jpg'
 import deckItai from '@/assets/branding/deck-itai.jpg'
 import deckNpo from '@/assets/branding/deck-npo.jpg'
 import deckOm from '@/assets/branding/deck-om.jpg'
@@ -58,7 +57,7 @@ const APPROACH = [
 const SCOPE = [
   { en: 'Branding', ko: '브랜딩', items: ['BI · CI · 로고 리뉴얼', '컬러 · 타이포 시스템', '브랜드 가이드'], foot: 'Banimani · MODENY · [/.]' },
   { en: 'Production', ko: '프로덕션', items: ['명함 · 리플렛 · POP · X배너', 'SNS 콘텐츠 · 상세페이지', '인쇄 사양 · 납품 관리'], foot: 'POP 08 · SNS 03 · 상세 04' },
-  { en: 'B2B', ko: '기업 대상', items: ['회사소개서 · 제안 발표', '전략 보고서 · IR 자료', '보안·공공·AI 솔루션'], foot: 'Joseon Global · Dfinite · IT/AI' },
+  { en: 'B2B', ko: '기업 대상', items: ['회사소개서 · 제안 발표', '전략 보고서 · IR 자료', '보안·공공·AI 솔루션'], foot: 'Joseon Global · IT/AI' },
   { en: 'B2C', ko: '소비자 대상', items: ['앱·웹 서비스 브랜딩', '프로모션 · 이벤트 POP', '제품 상세페이지'], foot: 'Banimani · 상세페이지 · 페스타 POP' },
 ]
 
@@ -441,7 +440,6 @@ function Modeny() {
 
 function Decks() {
   const decks = [
-    [deckDfinite, 'Dfinite', '제조 AI 회사소개서'],
     [deckItai, 'IT × AI', '하네스 엔지니어링 보고서'],
     [deckNpo, 'Cloud AX', 'NPO 운영 혁신 제안'],
     [deckOm, 'O&M Strategy', '운영유지보수 전략 보고서'],
@@ -462,7 +460,7 @@ function Decks() {
         meta={[
           ['Role', '기획 · 구성 · 디자인 총괄'],
           ['Scope', '회사소개서 · 제안 발표 · 전략 보고서'],
-          ['Clients', '조선글로벌 · 디피니트 · IT/AI · 공공'],
+          ['Clients', '조선글로벌 · IT/AI · 공공'],
           ['Format', 'PPT · PDF · 인쇄'],
         ]}
       />
